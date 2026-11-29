@@ -154,3 +154,5 @@ Revisa las afirmaciones, los comandos y los recursos gráficos antes de publicar
 - [Procedencia de las ilustraciones](assets/readme/README.md) · [Flujo de GitHub Actions](.github/workflows/check.yml)
 
 [Contribuciones](CONTRIBUTING.md) · [Historial de cambios](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Licencia MIT](LICENSE)
+
+**Contribuidores** · [saturnus25](https://github.com/saturnus25) · [Codex](https://github.com/apps/chatgpt-codex-connector)
