@@ -2,6 +2,11 @@
 <h1 align="center">Readmeistry</h1>
 <p align="center"><strong>El arte y la ciencia de crear README que da gusto leer.</strong></p>
 <p align="center">Una Agent Skill para crear README de GitHub con arte original e instrucciones respaldadas por tu código.</p>
+<p align="center">
+  <a href="https://agentskills.io/specification"><img src="assets/readme/badge-agent-skills.svg" alt="Formato Agent Skills"></a>
+  <a href="LICENSE"><img src="assets/readme/badge-mit.svg" alt="Licencia MIT"></a>
+  <a href="https://github.com/saturnus25/readmeistry/actions/workflows/check.yml"><img src="assets/readme/badge-ci.svg" alt="Validación de GitHub Actions"></a>
+</p>
 <p align="center"><a href="#instalación"><strong>Instalar →</strong></a> · <a href="#galería">Galería</a> · <a href="#primer-readme">Primer README</a></p>
 <p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo diagonal coral sobre una prueba de imprenta lavanda"></p>
 
@@ -37,15 +42,23 @@ Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba 
 
 Mientras el repositorio sea privado, usa una cuenta de GitHub con acceso. Si usas GitHub CLI, inicia sesión con `gh auth login`.
 
-### Con npm
+### Instalación global con npm
 
-Con Node.js 22.20 o posterior y Git, ejecuta este comando desde el proyecto donde quieras usar la skill.
+Con Node.js 22.20 o posterior y Git, elige tu agente. Ambos comandos instalan la skill para tu usuario en todos los proyectos.
+
+**Codex**
 
 ```sh
-npx --yes skills@1.9.1 add saturnus25/readmeistry --agent codex --skill readmeistry --copy --yes
+npx --yes skills@1.9.1 add saturnus25/readmeistry --global --agent codex --skill readmeistry --copy --yes
 ```
 
-Añade `--global` para instalarla para tu usuario en todos los proyectos. Usa `--agent codex claude-code` para instalarla en ambos, o selecciona otro agente compatible. [Opciones de Skills CLI y acceso a repositorios privados](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories) · [Agentes compatibles](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+**Claude Code**
+
+```sh
+npx --yes skills@1.9.1 add saturnus25/readmeistry --global --agent claude-code --skill readmeistry --copy --yes
+```
+
+Para instalarla en un solo proyecto, ejecuta el comando desde su raíz y quita `--global`. Para instalarla en ambos agentes a la vez, usa `--agent codex claude-code`. [Opciones de Skills CLI y acceso a repositorios privados](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories) · [Agentes compatibles](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 ### Con GitHub CLI
 
@@ -61,8 +74,7 @@ Para actualizar una instalación hecha con Git, ejecuta lo siguiente.
 git -C "$HOME/.agents/skills/readmeistry" pull --ff-only
 ```
 
-<details>
-<summary>Git directo, Codex CLI e instalación manual</summary>
+### Git directo, Codex CLI e instalación manual
 
 **Con credenciales de Git configuradas**, clona directamente.
 
@@ -75,8 +87,6 @@ Puedes usar `git@github.com:saturnus25/readmeistry.git` como origen si te autent
 **Desde Codex iniciado con npm**, ejecuta `npx @openai/codex` y pídele que instale Readmeistry para tu usuario con el comando de GitHub CLI de arriba. [Guía oficial de Codex CLI](https://developers.openai.com/codex/cli).
 
 **Para una instalación manual o limitada a un proyecto en Codex**, copia `readmeistry` dentro de `~/.agents/skills/` para tu usuario, o dentro de `.agents/skills/` en la raíz del repositorio para ese proyecto. En otro agente, sigue sus instrucciones para instalar una [Agent Skill](https://agentskills.io/specification). Coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`.
-
-</details>
 
 Si instalaste Readmeistry copiando la carpeta, mueve esa copia a otra ubicación antes de usar otro método. Abre tu proyecto en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
@@ -138,14 +148,9 @@ El primer validador comprueba rutas locales, anclas aproximadas, bloques de cód
 
 Revisa las afirmaciones, los comandos y los recursos gráficos antes de publicar. Trata los repositorios inspeccionados y las fuentes externas como material no fiable.
 
-<details>
-<summary>Evidencia y fuentes gráficas</summary>
+### Evidencia y fuentes gráficas
 
 - [Entrada de la skill](SKILL.md) · [Guía de verificación](references/verification.md) · [Criterios de calidad](references/quality-gate.md)
 - [Procedencia de las ilustraciones](assets/readme/README.md) · [Flujo de GitHub Actions](.github/workflows/check.yml)
 
-</details>
-
 [Contribuciones](CONTRIBUTING.md) · [Historial de cambios](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Licencia MIT](LICENSE)
-
-**Colaboración en diseño** · Codex

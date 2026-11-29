@@ -2,6 +2,11 @@
 <h1 align="center">Readmeistry</h1>
 <p align="center"><strong>The art and science of beautiful READMEs.</strong></p>
 <p align="center">An Agent Skill for GitHub READMEs with original artwork and instructions grounded in your code.</p>
+<p align="center">
+  <a href="https://agentskills.io/specification"><img src="assets/readme/badge-agent-skills.svg" alt="Agent Skills format"></a>
+  <a href="LICENSE"><img src="assets/readme/badge-mit.svg" alt="MIT License"></a>
+  <a href="https://github.com/saturnus25/readmeistry/actions/workflows/check.yml"><img src="assets/readme/badge-ci.svg" alt="GitHub Actions validation"></a>
+</p>
 <p align="center"><a href="#install"><strong>Install →</strong></a> · <a href="#gallery">Gallery</a> · <a href="#first-readme">First README</a></p>
 <p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="A folded-paper R with a coral-tinted diagonal stroke on a lavender proof sheet"></p>
 
@@ -37,15 +42,23 @@ These repository examples are teaching studies. The before-and-after above recor
 
 While the repository is private, use a GitHub account with access. If you use GitHub CLI, sign in with `gh auth login`.
 
-### With npm
+### Global install with npm
 
-With Node.js 22.20 or later and Git, run this from the project where you want the skill.
+With Node.js 22.20 or later and Git, choose your agent. Both commands install for your user across projects.
+
+**Codex**
 
 ```sh
-npx --yes skills@1.9.1 add saturnus25/readmeistry --agent codex --skill readmeistry --copy --yes
+npx --yes skills@1.9.1 add saturnus25/readmeistry --global --agent codex --skill readmeistry --copy --yes
 ```
 
-Add `--global` to install for your user across projects. Use `--agent codex claude-code` to install for both, or select another supported agent. [Skills CLI options and private repository authentication](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories) · [Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+**Claude Code**
+
+```sh
+npx --yes skills@1.9.1 add saturnus25/readmeistry --global --agent claude-code --skill readmeistry --copy --yes
+```
+
+For one project, run the command from its root and omit `--global`. To install for both agents at once, use `--agent codex claude-code`. [Skills CLI options and private repository authentication](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories) · [Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 ### With GitHub CLI
 
@@ -61,8 +74,7 @@ To update an existing clone, run the following.
 git -C "$HOME/.agents/skills/readmeistry" pull --ff-only
 ```
 
-<details>
-<summary>Plain Git, Codex CLI and manual installation</summary>
+### Plain Git, Codex CLI and manual installation
 
 **With Git credentials configured**, clone directly.
 
@@ -75,8 +87,6 @@ You can use `git@github.com:saturnus25/readmeistry.git` as the source if you aut
 **From Codex started with npm**, run `npx @openai/codex` and ask it to install Readmeistry for your user using the GitHub CLI command above. [Official Codex CLI guide](https://developers.openai.com/codex/cli).
 
 **For a manual or project-only install in Codex**, copy `readmeistry` into `~/.agents/skills/` for your user, or into `.agents/skills/` at the target repository root for that project. For another agent, follow its instructions for installing an [Agent Skill](https://agentskills.io/specification). Keep `SKILL.md` directly inside `readmeistry`, alongside `references/`, `assets/` and `scripts/`.
-
-</details>
 
 If you already installed Readmeistry by copying the folder, move that copy aside before using a new installation method. Open your project in Codex and look for `$readmeistry` in the skill picker. If it doesn't appear, restart Codex. [Official Codex skill guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
@@ -138,14 +148,9 @@ The first validator checks local paths, approximate anchors, code fences and sel
 
 Review generated claims, commands and artwork before publishing. Treat inspected repositories and external material as untrusted inputs.
 
-<details>
-<summary>Evidence and artwork sources</summary>
+### Evidence and artwork sources
 
 - [Skill entry point](SKILL.md) · [Verification guide](references/verification.md) · [Quality gate](references/quality-gate.md)
 - [Artwork and gallery provenance](assets/readme/README.md) · [GitHub Actions workflow](.github/workflows/check.yml)
 
-</details>
-
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
-
-**Design contributor** · Codex
