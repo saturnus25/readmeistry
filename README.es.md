@@ -104,3 +104,5 @@ Revisa las afirmaciones, los comandos y los recursos gráficos antes de publicar
 </details>
 
 [Contribuciones](CONTRIBUTING.md) · [Historial de cambios](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Licencia MIT](LICENSE)
+
+**Colaboración en diseño** · Codex

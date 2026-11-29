@@ -104,3 +104,5 @@ Review generated claims, commands and artwork before publishing. Treat inspected
 </details>
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
+
+**Design contributor** · Codex
