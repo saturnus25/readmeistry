@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title">
+  <title id="title">Synthetic color-editing workspace with a teal and amber palette</title>
+  <defs>
+    <linearGradient id="interface" x2="1" y2="1"><stop stop-color="#1b3037"/><stop offset="1" stop-color="#14262b"/></linearGradient>
+    <linearGradient id="canvas" x1="0" y1=".9" x2="1" y2=".02"><stop stop-color="#123c49"/><stop offset=".56" stop-color="#20837f"/><stop offset="1" stop-color="#a6d6bb"/></linearGradient>
+    <linearGradient id="topography" x2=".9" y2="1"><stop stop-color="#c5f2d8"/><stop offset="1" stop-color="#71bfac"/></linearGradient>
+    <linearGradient id="sun" x2="1" y2="1"><stop stop-color="#ffe2a0"/><stop offset="1" stop-color="#e78c56"/></linearGradient>
+    <clipPath id="work"><rect x="102" y="78" width="596" height="388" rx="12"/></clipPath>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#d3e8d8" opacity=".4"/></pattern>
+  </defs>
+  <rect width="960" height="520" rx="14" fill="url(#interface)"/>
+  <path d="M0 51h960M75 51v469m647-469v469M75 483h647" stroke="#416067" stroke-width="1"/>
+  <circle cx="22" cy="25" r="4" fill="#e58e80"/><circle cx="37" cy="25" r="4" fill="#e5bd75"/><circle cx="52" cy="25" r="4" fill="#82c9a4"/>
+  <g fill="none" stroke="#87a9ad" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 25h27m-6-6 6 6-6 6m26-12-6 6 6 6m-6-6h27"/>
+    <rect x="424" y="13" width="111" height="24" rx="7" stroke="#4c6e70"/>
+    <path d="M443 19v12m-6-6h12m18-6h12v12h-12zm32 0 12 12m0-12-12 12m384-9h20m-10-7v14m21-14 14 14m0-14-14 14"/>
+    <rect x="17" y="78" width="41" height="41" rx="9" fill="#33595d" stroke="#608c88"/>
+    <path d="m31 90 13 11-7 1-3 7zM26 145h23m-19-8v17m15-17v17M28 181h19v17H28zm0 17 19-17m-9 41v24m-12-12h24m-22 43 20-13m-21-4h21v21H27"/>
+    <circle cx="38" cy="315" r="11"/><path d="M38 309v12m-6-6h12"/>
+  </g>
+  <g clip-path="url(#work)">
+    <rect x="102" y="78" width="596" height="388" fill="url(#canvas)"/>
+    <rect x="102" y="78" width="596" height="388" fill="url(#dots)" opacity=".64"/>
+    <path d="M92 410c97-128 168-126 263-187 66-43 93-129 152-162h221v171c-110-8-173 41-239 91-133 102-247 111-397 133z" fill="url(#topography)" opacity=".69"/>
+    <circle cx="465" cy="246" r="91" fill="url(#sun)"/>
+    <path d="M94 426c124-119 209-104 304-163 70-44 117-119 316-136v36c-203 18-252 115-344 164-106 56-166 48-276 147Z" fill="#163d47" opacity=".86"/>
+    <g fill="none" stroke="#dbefcf" opacity=".73" stroke-width="1.3">
+      <path d="M98 383c106-107 180-103 277-169 85-57 168-125 331-120m-608 302c106-105 190-103 289-171 86-60 170-118 319-120m-608 306c106-106 194-103 294-171 86-60 175-112 314-120"/>
+      <path d="M113 442c92-87 217-85 307-153 94-71 185-94 283-111m-571 275c92-83 216-86 302-155 81-65 172-90 269-107m-540 268c81-72 196-89 285-151 81-57 167-88 255-105"/>
+    </g>
+    <path d="M195 141h386v254H195z" fill="none" stroke="#f0f5d5" stroke-opacity=".84" stroke-dasharray="4 5"/>
+    <g fill="#f7f4e1" stroke="#2e615d">
+      <rect x="191" y="137" width="8" height="8" rx="1"/><rect x="577" y="137" width="8" height="8" rx="1"/>
+      <rect x="191" y="391" width="8" height="8" rx="1"/><rect x="577" y="391" width="8" height="8" rx="1"/>
+    </g>
+  </g>
+  <g fill="#243d41" stroke="#41646a">
+    <rect x="742" y="78" width="198" height="78" rx="8"/>
+    <rect x="742" y="176" width="198" height="197" rx="8"/>
+    <rect x="742" y="393" width="198" height="73" rx="8"/>
+  </g>
+  <g stroke="#96b5ac" stroke-width="1.4">
+    <rect x="760" y="95" width="43" height="43" rx="6" fill="#1e6266"/><rect x="810" y="95" width="43" height="43" rx="6" fill="#72b5a0"/>
+    <rect x="860" y="95" width="43" height="43" rx="6" fill="#f6bc72"/>
+  </g>
+  <g stroke="#79aca3" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M760 204h150m-150 45h150m-150 45h150m-150 45h150M760 414h150m-150 31h150"/>
+    <circle cx="823" cy="204" r="6" fill="#a6d6bb"/><circle cx="870" cy="249" r="6" fill="#72b5a0"/>
+    <circle cx="797" cy="294" r="6" fill="#f6bc72"/><circle cx="849" cy="339" r="6" fill="#e78c56"/>
+    <circle cx="790" cy="414" r="5" fill="#acccbf"/><circle cx="890" cy="445" r="5" fill="#acccbf"/>
+    <path d="M103 501h26m12 0h48m347 0h73m16-5v10m-5-5h10"/>
+  </g>
+</svg>

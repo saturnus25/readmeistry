@@ -1,0 +1,10 @@
+# 1.6.0 local validation record
+
+- 101 unit tests passed (15 more than 1.5.0). New tests cover automatic centering, explicit free placement, stage margins, geometry reporting, outline clipping, inline-code exclusion, reference-style images and multi-line HTML images. These are tool tests, not Codex output evaluations.
+- Both root READMEs, the skill entry point and four complete examples passed the strict offline README checker; the six README files passed the structural visual checker. Four published Atelier SVGs passed the asset audit.
+- Regenerated all Studio PNGs from their JSON; repacked corrected Prism and Floating SVGs. The deliberate offset terminal and paired scenes remain examples of justified exceptions.
+- Geometry report for the centered Ribbons example: stage bounds [39, 27, 1081, 733]; fitted foreground [112, 118, 1008, 641]; stage margins left/right 73/73 px and top/bottom 91/92 px. Center delta [0, -0.5] px is raster rounding, not a deliberate offset.
+- Compared the actual before/after raster examples on white and near-black backgrounds. The revised stage surrounds the window evenly while maintaining asymmetric geometry and independent shadows. The fixtures are synthetic, not actual EZCatch screenshots.
+- Standalone local HTML preview generated from actual Markdown and assets. Chromium loaded all images with no page-level horizontal overflow in 16 combinations (four views, 1000/390 px, light/dark); the Studio mobile view was visually inspected. Small UI details remain best viewed in the original fixture. GitHub alert rendering is approximate in the HTML preview.
+- Compatibility decision: single-subject JSON without an explicit layout now centers; set layout to free to reproduce legacy placements. Existing multi-subject coordinates remain intact. The optional helper reserves at least 4% stage inset per side in centered mode.
+- Remote CI, official GitHub rendering and actual Codex agent scenarios were not executed. External links were not reverified during this local revision. The structural checker remains a heuristic, not a complete Markdown parser or visual quality measure.

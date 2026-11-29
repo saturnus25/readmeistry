@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "canvas": [
+    1120,
+    760
+  ],
+  "backdrop": {
+    "style": "contours",
+    "box": [
+      0.035,
+      0.035,
+      0.93,
+      0.93
+    ],
+    "base": "#0E1D2D",
+    "accent": "#62D3BA",
+    "secondary": "#416BA9",
+    "radius": 22,
+    "grid": 0.2
+  },
+  "subjects": [
+    {
+      "source": "fixture-ui.png",
+      "box": [
+        0.09999999999999998,
+        0.11499999999999999,
+        0.8,
+        0.77
+      ],
+      "radius": 12,
+      "edge": {
+        "color": "#BADFD1",
+        "opacity": 0.23,
+        "width": 1
+      }
+    }
+  ],
+  "layout": "centered"
+}

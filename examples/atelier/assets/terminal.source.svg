@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Terminal editorial</title><desc id="desc">Synthetic terminal fixture with an offset dark window, amber editorial accents, orbital linework and a transparent outer canvas.</desc>
+<defs>
+  <linearGradient id="stage" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3E2849"/><stop offset=".42" stop-color="#694263"/><stop offset="1" stop-color="#1A2442"/></linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2CF9C"/><stop offset="1" stop-color="#C16A77"/></linearGradient>
+  <radialGradient id="bloom"><stop stop-color="#FDCCAD" stop-opacity=".38"/><stop offset="1" stop-color="#FDCCAD" stop-opacity="0"/></radialGradient>
+  <clipPath id="stageclip"><rect x="60" y="53" width="1080" height="645" rx="30"/></clipPath>
+  <clipPath id="screen"><rect x="227" y="148" width="875" height="495.833" rx="11"/></clipPath>
+  <filter id="ambient" x="-40%" y="-50%" width="180%" height="230%"><feGaussianBlur stdDeviation="31"/></filter>
+  <filter id="contact" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<g clip-path="url(#stageclip)">
+<rect x="60" y="53" width="1080" height="645" fill="url(#stage)"/>
+<path d="M-60 740 L-60 530 C150 419 185 92 382 -65 L570 -65 C280 223 373 465 44 740Z" fill="url(#ribbon)" opacity=".92"/>
+<path d="M12 710 C250 470 234 155 445 -28" fill="none" stroke="#FFE6B8" stroke-width="3" opacity=".7"/>
+<path d="M816 -45 Q947 104 1230 163 L1250 -30Z" fill="#DA8B91" opacity=".55"/>
+<g fill="none" stroke="#F9C6A7" stroke-opacity=".36" stroke-width="1.5"><ellipse cx="175" cy="414" rx="95" ry="246" transform="rotate(24 175 414)"/><ellipse cx="175" cy="414" rx="72" ry="246" transform="rotate(24 175 414)"/><ellipse cx="175" cy="414" rx="48" ry="246" transform="rotate(24 175 414)"/></g>
+<ellipse cx="212" cy="132" rx="285" ry="216" fill="url(#bloom)"/>
+<g transform="translate(105 112)"><path d="M0 0h84v84H0z" fill="#302B42" fill-opacity=".73"/><path d="M17 24l23 18-23 18m30 0h20" fill="none" stroke="#FCE1B6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#F6DEBE" opacity=".85"><circle cx="98" cy="651" r="3"/><circle cx="113" cy="651" r="3"/><circle cx="128" cy="651" r="3"/></g>
+</g>
+<rect x="229" y="169" width="875" height="495.833" rx="11" fill="#000" opacity=".55" filter="url(#ambient)"/>
+<rect x="227" y="159" width="875" height="495.833" rx="11" fill="#000" opacity=".48" filter="url(#contact)"/>
+<image href="fixture-terminal.png" x="227" y="148" width="875" height="495.833" clip-path="url(#screen)"/>
+<rect x="227" y="148" width="875" height="495.833" rx="11" fill="none" stroke="#FFDAAD" stroke-opacity=".38" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,106 @@
+<p align="center"><a href="README.md" lang="en">English</a> · Español</p>
+<h1 align="center">Readmeistry</h1>
+<p align="center"><strong>El arte y la ciencia de crear README que da gusto leer.</strong></p>
+<p align="center">Una skill de Codex para crear README de GitHub con arte original e instrucciones respaldadas por tu código.</p>
+<p align="center"><a href="#instalación"><strong>Instalar →</strong></a> · <a href="#galería">Galería</a> · <a href="#primer-readme">Primer README</a></p>
+<p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo coral sobre una prueba de imprenta lavanda"></p>
+
+## Galería
+
+### Este README, antes y después
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/readme/readme-proof-es-narrow.webp">
+    <img src="assets/readme/readme-proof-es.webp" width="880" alt="Antes y después: la apertura del README en español con su cabecera abstracta y el rediseño de Codex con una R de papel, una introducción breve y un enlace destacado para instalar">
+  </picture>
+</p>
+
+**Archivo 1.6.1 recibido → Rediseño de Codex.** Los dos recortes son vistas renderizadas localmente a partir del Markdown en español. La nueva apertura presenta el nombre, el propósito y el enlace de instalación antes de la ilustración. [Abrir la comparativa a tamaño completo](assets/readme/readme-proof-es.webp).
+
+### Swatch Studio · una ventana sobre un fondo diseñado
+
+<p align="center"><img src="assets/readme/swatch-stage.webp" width="880" alt="Un editor de color ficticio, centrado y con una sombra exterior suave, flota sobre un fondo geométrico en verde azulado y ámbar"></p>
+
+**Demostración compuesta a mano con una interfaz sintética.** La escena mantiene la ventana recta, a su tamaño original y centrada en ambos ejes. El fondo combina luz lateral y diagonales. Dos sombras suaves dan profundidad a la ventana. [Ver la interfaz original](assets/readme/swatch-fixture.png) · [Abrir la escena editable](assets/readme/swatch-stage.json).
+
+- ◇ **Transparencias y curvas** · En [Atelier](examples/atelier/README.md), la misma interfaz sintética aparece con y sin fondo.
+- ▸ **Diseño según el proyecto** · El proyecto ficticio [Traceglass](examples/traceglass/README.md) combina una lente con un diagrama del recorrido de la evidencia. [Palette](examples/cli.md) empieza por un comando y unas muestras de color.
+
+Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba documenta el resultado de esta sesión de Codex y corresponde a un único caso de diseño.
+
+## Instalación
+
+Necesitas **Codex con soporte para skills**. Descarga o clona el código fuente y copia la carpeta del proyecto con el nombre `readmeistry` en una de estas ubicaciones.
+
+**Windows · usuario**<br>
+`%USERPROFILE%\.agents\skills\readmeistry\`
+
+**macOS o Linux · usuario**<br>
+`~/.agents/skills/readmeistry/`
+
+**Un repositorio**<br>
+`.agents/skills/readmeistry/` en la raíz del repositorio de destino
+
+Coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`. Sustituye una copia anterior para evitar entradas duplicadas. Abre el repositorio en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+
+## Tu primer README
+
+<a name="primer-readme"></a>
+
+En el repositorio de destino, indica a quién va dirigido el README, qué debería poder hacer esa persona al empezar y qué alcance tiene la edición.
+
+```text
+$readmeistry Rediseña este README.
+Facilita encontrar un ejemplo funcional.
+Parte de la identidad visual del proyecto.
+Deja los comandos listos para copiar.
+Revisa claro y oscuro, en móvil y en PC.
+```
+
+Para una auditoría, pide `$readmeistry Revisa README.md sin editar archivos.` Para un cambio acotado, indica la sección, por ejemplo `$readmeistry Corrige la instalación y conserva el resto.`
+
+## Método de trabajo
+
+<p align="center"><img src="assets/readme/proof-flow.svg" width="880" alt="Cuatro pictogramas conectados representan la inspección del repositorio, la dirección artística, la composición y la revisión visual"></p>
+
+1. **Inspeccionar el código.** Rastrear las funciones, los requisitos y los comandos hasta el código, las pruebas o los archivos de distribución. Distinguir el estado actual de una versión publicada.
+2. **Elegir una dirección artística.** Comparar propuestas en los rediseños completos. Partir de la identidad del producto y preservar la evidencia que aportan las capturas reales.
+3. **Componer toda la página.** Los diseños completos usan Showcase por defecto, con ilustraciones originales en la apertura y en el cuerpo. Mantener la instalación, los ejemplos y los enlaces en Markdown nativo o HTML compatible con GitHub.
+4. **Verificar e iterar.** Comprobar afirmaciones, rutas y comandos, revisar la página renderizada y mejorar el elemento visual más débil. Registrar las comprobaciones ejecutadas.
+
+## Recursos gráficos y referencias
+
+Codex puede seguir la skill sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior.
+
+| Quiero… | Por dónde empezar |
+| :-- | :-- |
+| Componer o enmarcar una captura | [Compositor de escenas](references/scene-compositor.md) · [Alineación y sombras](references/alignment-and-balance.md) |
+| Dibujar un SVG, empaquetar un recurso híbrido o comparar variantes | [Guía de producción](references/production-playbook.md) · [Laboratorio de recursos y hojas de contacto](references/asset-lab.md) |
+| Crear un gráfico con datos de un CSV | [Herramienta de gráficos](scripts/chart_svg.py) · [Visualización de datos](references/data-visualization.md) |
+| Elegir una estructura o estudiar otros proyectos | [Estructuras de README](references/structure.md) · [Catálogo de referencias](references/catalog.md) · [Galería de ejemplos](examples/README.md) |
+
+## Validación y contribuciones
+
+Ejecuta los validadores locales y las pruebas unitarias desde la raíz de este repositorio. Para incluir las pruebas ráster, ten disponibles las dependencias visuales indicadas arriba.
+
+```sh
+python scripts/check_readme.py --strict README.md README.es.md
+python scripts/check_visual.py README.md
+python scripts/check_visual.py README.es.md
+python -m unittest discover -s tests -v
+```
+
+El primer validador comprueba rutas locales, anclas aproximadas, bloques de código y determinados problemas de Markdown o HTML. El segundo comprueba que estén presentes los elementos visuales de la página. Consulta la [guía de revisión visual](references/render-review.md) para revisar el resultado en claro, oscuro y a poca anchura. Usa el [protocolo de evaluación del agente](evals/README.md) para medir el comportamiento de Codex por separado de las pruebas de herramientas.
+
+Revisa las afirmaciones, los comandos y los recursos gráficos antes de publicar. Trata los repositorios inspeccionados y las fuentes externas como material no fiable.
+
+<details>
+<summary>Evidencia y fuentes gráficas</summary>
+
+- [Entrada de la skill](SKILL.md) · [Guía de verificación](references/verification.md) · [Criterios de calidad](references/quality-gate.md)
+- [Procedencia de las ilustraciones](assets/readme/README.md) · [Flujo de GitHub Actions](.github/workflows/check.yml)
+
+</details>
+
+[Contribuciones](CONTRIBUTING.md) · [Historial de cambios](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Licencia MIT](LICENSE)

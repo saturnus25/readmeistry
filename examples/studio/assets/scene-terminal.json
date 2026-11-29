@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "canvas": [
+    1120,
+    760
+  ],
+  "backdrop": {
+    "style": "custom",
+    "box": [
+      0.035,
+      0.035,
+      0.93,
+      0.93
+    ],
+    "base": "#28213F",
+    "accent": "#C17CFA",
+    "secondary": "#FFAF8A",
+    "radius": 22,
+    "lights": [
+      {
+        "x": 0.1,
+        "y": 0.1,
+        "radius": 0.9,
+        "color": "#DBA4FF",
+        "strength": 0.78
+      },
+      {
+        "x": 0.95,
+        "y": 0.9,
+        "radius": 0.9,
+        "color": "#DC7B5A",
+        "strength": 0.66
+      }
+    ],
+    "shapes": [
+      {
+        "type": "ellipse",
+        "box": [
+          -0.28,
+          -0.35,
+          0.9,
+          1.2
+        ],
+        "color": "#A078E9",
+        "opacity": 0.35
+      },
+      {
+        "type": "ellipse",
+        "box": [
+          0.66,
+          -0.16,
+          0.65,
+          0.95
+        ],
+        "color": "#FFB28C",
+        "opacity": 0.28
+      },
+      {
+        "type": "polygon",
+        "points": [
+          [
+            -0.2,
+            1.1
+          ],
+          [
+            0.34,
+            -0.1
+          ],
+          [
+            0.44,
+            -0.1
+          ],
+          [
+            0.01,
+            1.1
+          ]
+        ],
+        "color": "#ECD7FF",
+        "opacity": 0.2
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.56,
+            -0.1
+          ],
+          [
+            0.92,
+            0.88
+          ],
+          [
+            1.1,
+            0.94
+          ]
+        ],
+        "color": "#FFD2A7",
+        "opacity": 0.38,
+        "width": 0.003
+      }
+    ]
+  },
+  "subjects": [
+    {
+      "source": "fixture-terminal.png",
+      "box": [
+        0.09000000000000002,
+        0.11499999999999999,
+        0.82,
+        0.77
+      ],
+      "radius": 12,
+      "edge": {
+        "color": "#D8C8FF",
+        "opacity": 0.22,
+        "width": 1
+      }
+    }
+  ],
+  "layout": "centered"
+}

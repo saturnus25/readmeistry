@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Prism stage</title><desc id="desc">Synthetic dark interface floating over overlapping emerald, cobalt and pale green fields, with soft exterior shadows.</desc>
+<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B4DEB3"/><stop offset=".40" stop-color="#438D82"/><stop offset="1" stop-color="#164162"/></linearGradient>
+  <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DAF3B1"/><stop offset="1" stop-color="#4CB8A3"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#739AC5"/><stop offset="1" stop-color="#19476C"/></linearGradient>
+  <radialGradient id="light" cx=".2" cy=".1" r=".95"><stop stop-color="#F8FFD2" stop-opacity=".72"/><stop offset="1" stop-color="#F8FFD2" stop-opacity="0"/></radialGradient>
+  <clipPath id="stage"><path d="M45 70 Q45 40 75 40 H1125 Q1155 40 1155 70 V730 Q1155 760 1125 760 H75 Q45 760 45 730Z"/></clipPath>
+  <clipPath id="screen"><rect x="110" y="114.1665" width="980" height="571.667" rx="13"/></clipPath>
+  <filter id="ambient" x="-40%" y="-50%" width="180%" height="220%"><feGaussianBlur stdDeviation="29"/></filter>
+  <filter id="contact" x="-20%" y="-25%" width="140%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g clip-path="url(#stage)">
+  <rect x="45" y="40" width="1110" height="720" fill="url(#base)"/>
+  <path d="M-90 685 Q175 380 280 10 L524 -70 Q398 312 195 710Z" fill="url(#fold)" opacity=".8"/>
+  <path d="M-15 655 Q213 395 318 -20" fill="none" stroke="#F4FFD9" stroke-width="3" opacity=".65"/>
+  <path d="M738 -65 Q904 165 1193 321 L1320 3Z" fill="url(#blue)"/>
+  <path d="M785 -35 Q963 194 1223 258" fill="none" stroke="#D4EDFF" stroke-width="2" opacity=".5"/>
+  <path d="M768 720 Q987 425 1220 490 L1240 720Z" fill="#092D4E" opacity=".74"/>
+  <path d="M893 678 Q1028 506 1178 519" fill="none" stroke="#A2DDC1" stroke-width="2" opacity=".5"/>
+  <rect x="45" y="40" width="1110" height="720" fill="url(#light)"/>
+  <g fill="none" stroke="#F1FFE2" opacity=".34"><circle cx="1057" cy="94" r="73"/><circle cx="1057" cy="94" r="56"/><circle cx="1057" cy="94" r="39"/></g>
+  <g fill="#F6FFE6" opacity=".7"><circle cx="86" cy="83" r="2"/><circle cx="95" cy="83" r="2"/><circle cx="104" cy="83" r="2"/></g>
+</g>
+<rect x="111" y="131.1665" width="978" height="571" rx="13" fill="#000" opacity=".50" filter="url(#ambient)"/>
+<rect x="110" y="122.1665" width="980" height="572" rx="13" fill="#000" opacity=".50" filter="url(#contact)"/>
+<image href="fixture-ui.png" x="110" y="114.1665" width="980" height="571.667" clip-path="url(#screen)"/>
+<rect x="110" y="114.1665" width="980" height="571.667" rx="13" fill="none" stroke="#C1E5CB" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>

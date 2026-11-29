@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-label="Sugarline">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#FB7185"/></linearGradient></defs>
+<rect width="960" height="260" rx="25" fill="#241D38"/><rect x="12" y="12" width="936" height="236" rx="18" fill="none" stroke="#A78BFA" opacity=".35"/>
+<path d="M0 237H960V260H0Z" fill="url(#g)"/><circle cx="610" cy="40" r="5" fill="#FDE1A8"/><circle cx="900" cy="189" r="7" fill="#FB7185"/>
+<g transform="translate(756 116) rotate(-12)"><rect x="-93" y="-79" width="145" height="155" rx="25" fill="#FB7185"/><rect x="-61" y="-61" width="145" height="155" rx="25" fill="#A78BFA"/><rect x="-32" y="-42" width="112" height="119" rx="18" fill="#FDE1A8"/><path d="M-10 -5H55M-10 15H39M-10 35H48" stroke="#241D38" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M55 60H100" stroke="#FDE1A8" stroke-width="5" stroke-linecap="round"/><text x="52" y="144" font-family="Arial, sans-serif" font-size="70" font-weight="700" fill="#FFFFFF">Sugarline</text><path d="M55 175H290" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "canvas": [
+    1120,
+    760
+  ],
+  "backdrop": {
+    "style": "transparent"
+  },
+  "subjects": [
+    {
+      "source": "fixture-ui.png",
+      "box": [
+        0.08000000000000002,
+        0.14,
+        0.84,
+        0.72
+      ],
+      "radius": 12,
+      "edge": {
+        "color": "#BADFD1",
+        "opacity": 0.23,
+        "width": 1
+      },
+      "shadow": {
+        "color": "#000000",
+        "ambient": {
+          "blur": 27,
+          "dx": 0,
+          "dy": 24,
+          "opacity": 0.58
+        },
+        "contact": {
+          "blur": 6,
+          "dx": 0,
+          "dy": 7,
+          "opacity": 0.37
+        }
+      }
+    }
+  ],
+  "layout": "centered"
+}

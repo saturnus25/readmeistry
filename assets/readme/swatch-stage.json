@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "canvas": [1112, 670],
+  "layout": "centered",
+  "backdrop": {
+    "style": "custom",
+    "box": [0.0216, 0.0567, 0.9568, 0.8866],
+    "radius": 28,
+    "base": "#174650",
+    "accent": "#A9D5AD",
+    "secondary": "#D89159",
+    "lights": [
+      {"x": 0.18, "y": 0.12, "radius": 1.05, "color": "#D5E6AE", "strength": 0.86},
+      {"x": 0.94, "y": 0.94, "radius": 0.84, "color": "#ECAC68", "strength": 0.82}
+    ],
+    "shapes": [
+      {"type": "ellipse", "box": [-0.33, -0.83, 1.15, 1.47], "color": "#ADD9BF", "opacity": 0.26},
+      {"type": "ellipse", "box": [0.49, 0.19, 0.91, 1.22], "color": "#EFB477", "opacity": 0.26},
+      {"type": "polygon", "points": [[-0.4, 0.55], [0.31, -0.28], [0.61, -0.25], [-0.1, 0.74]], "color": "#E6E8B6", "opacity": 0.46},
+      {"type": "polygon", "points": [[-0.14, 0.93], [0.63, -0.17], [0.81, -0.18], [-0.03, 1.13]], "color": "#1E6470", "opacity": 0.53},
+      {"type": "polygon", "points": [[0.51, 1.15], [1.11, 0.22], [1.28, 0.37], [0.74, 1.21]], "color": "#F3C589", "opacity": 0.43},
+      {"type": "line", "points": [[-0.05, 0.74], [0.55, -0.13]], "color": "#F1F3CE", "opacity": 0.58, "width": 0.002},
+      {"type": "line", "points": [[0.54, 1.09], [1.08, 0.20]], "color": "#FFE5AE", "opacity": 0.75, "width": 0.002},
+      {"type": "line", "points": [[0.57, 1.09], [1.11, 0.20]], "color": "#FFE5AE", "opacity": 0.40, "width": 0.0015}
+    ],
+    "grid": 0.14,
+    "grain": 0.0
+  },
+  "subjects": [
+    {
+      "source": "swatch-fixture.png",
+      "box": [0.05, 0.05, 0.88, 0.80],
+      "radius": 0,
+      "upscale": false,
+      "shadow": {
+        "color": "#0D1E22",
+        "ambient": {"blur": 17, "dx": 0, "dy": 17, "opacity": 0.62},
+        "contact": {"blur": 4, "dx": 0, "dy": 5, "opacity": 0.53}
+      }
+    }
+  ]
+}

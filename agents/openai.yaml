@@ -1,0 +1,5 @@
+interface:
+  display_name: "Readmeistry"
+  short_description: "Design distinctive, evidence-based repository READMEs"
+  brand_color: "#A78BFA"
+  default_prompt: "Create a distinctive visual product showcase from actual repository evidence. Explore original compositions, create custom assets with any suitable local tools, give single screenshots centered placement on independent composed backdrops and exterior shadows, use off-center subjects only for justified layouts, use expressive semantic iconography, then inspect and revise the actual rendered page. Interpret aesthetic metaphors as feelings, not props. Do not limit creativity to presets."

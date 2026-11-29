@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Floating instrument</title><desc id="desc">Synthetic dark interface with a soft ambient shadow, a tighter contact shadow and no colored background panel.</desc>
+<defs>
+  <filter id="ambient" x="-30%" y="-50%" width="160%" height="220%"><feGaussianBlur stdDeviation="25"/></filter>
+  <filter id="contact" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+  <clipPath id="screen"><rect x="112" y="95.3335" width="976" height="569.333" rx="11"/></clipPath>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8FAAA4" stop-opacity=".7"/><stop offset="1" stop-color="#7F8F98" stop-opacity=".25"/></linearGradient>
+</defs>
+<rect x="128" y="125.3335" width="944" height="556" rx="13" fill="#000" opacity=".40" filter="url(#ambient)"/>
+<rect x="112" y="109.3335" width="976" height="569.333" rx="11" fill="#000" opacity=".50" filter="url(#contact)"/>
+<image href="fixture-ui.png" x="112" y="95.3335" width="976" height="569.333" clip-path="url(#screen)"/>
+<rect x="112" y="95.3335" width="976" height="569.333" rx="11" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

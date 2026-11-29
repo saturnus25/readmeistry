@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="302" viewBox="0 0 900 302">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#13252d"/><stop offset="1" stop-color="#10212a"/></linearGradient><filter id="s" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-opacity=".45"/></filter></defs>
+<rect x="5" y="5" width="890" height="292" rx="22" fill="url(#g)" stroke="#31515b"/>
+<g font-family="Arial,sans-serif" fill="#e8f4f3"><text x="29" y="43" font-size="22" font-weight="700">From source to evidence</text><text x="29" y="65" fill="#acc4c7" font-size="14">Conceptual workflow · illustrative design fixture</text></g>
+<g fill="none" stroke="#73e8c9" stroke-width="2.5"><path d="M207 116H263L305 170H378M207 170H378M207 224H263L305 170M555 170H670"/><path d="M661 162L670 170L661 178"/></g>
+<g filter="url(#s)" fill="#213c44" stroke="#42716f"><rect x="28" y="92" width="179" height="47" rx="9"/><rect x="28" y="147" width="179" height="47" rx="9"/><rect x="28" y="202" width="179" height="47" rx="9"/><rect x="378" y="120" width="177" height="100" rx="16"/><rect x="670" y="120" width="201" height="100" rx="16"/></g>
+<g font-family="Arial,sans-serif" font-size="16" fill="#edf8f7"><text x="68" y="121">Files</text><text x="68" y="176">Logs</text><text x="68" y="231">Runtime traces</text><text x="466" y="176" text-anchor="middle" font-weight="700">Rule match</text><text x="770" y="176" text-anchor="middle" font-weight="700">Reviewable evidence</text></g>
+<g stroke="#79f2d0" stroke-width="2" fill="none"><path d="M44 105h10l6 6v15H44zM54 105v6h6M44 158h16v23H44zM47 164h10M47 169h10M44 219h4l3-7 4 15 3-8h5"/><circle cx="466" cy="144" r="10"/><path d="M473 151l7 7M758 137h25v18h-25zM763 142h15M763 147h10"/></g>
+<text x="450" y="274" text-anchor="middle" font-family="Arial,sans-serif" fill="#e9b86a" font-size="15">A match is a finding to inspect, not proof of behavior.</text>
+</svg>
