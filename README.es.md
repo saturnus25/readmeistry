@@ -3,7 +3,7 @@
 <p align="center"><strong>El arte y la ciencia de crear README que da gusto leer.</strong></p>
 <p align="center">Una skill de Codex para crear README de GitHub con arte original e instrucciones respaldadas por tu código.</p>
 <p align="center"><a href="#instalación"><strong>Instalar →</strong></a> · <a href="#galería">Galería</a> · <a href="#primer-readme">Primer README</a></p>
-<p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo coral sobre una prueba de imprenta lavanda"></p>
+<p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo diagonal coral sobre una prueba de imprenta lavanda"></p>
 
 ## Galería
 

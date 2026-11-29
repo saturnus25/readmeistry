@@ -3,7 +3,7 @@
 <p align="center"><strong>The art and science of beautiful READMEs.</strong></p>
 <p align="center">A Codex skill for GitHub READMEs with original artwork and instructions grounded in your code.</p>
 <p align="center"><a href="#install"><strong>Install →</strong></a> · <a href="#gallery">Gallery</a> · <a href="#first-readme">First README</a></p>
-<p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="A folded-paper R with a coral ribbon leg on a lavender proof sheet"></p>
+<p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="A folded-paper R with a coral-tinted diagonal stroke on a lavender proof sheet"></p>
 
 ## Gallery
 
