@@ -5,7 +5,9 @@
 <p align="center"><a href="#instalación"><strong>Instalar →</strong></a> · <a href="#galería">Galería</a> · <a href="#primer-readme">Primer README</a></p>
 <p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo diagonal coral sobre una prueba de imprenta lavanda"></p>
 
-## Galería
+<a name="galería"></a>
+
+## 🖼️ Galería
 
 ### Este README, antes y después
 
@@ -29,7 +31,9 @@
 
 Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba documenta el resultado de esta sesión de Codex y corresponde a un único caso de diseño.
 
-## Instalación
+<a name="instalación"></a>
+
+## 📦 Instalación
 
 Descarga o clona el código fuente. Readmeistry usa el [formato Agent Skills](https://agentskills.io/specification). Sigue las instrucciones de instalación de tu agente y coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`.
 
@@ -46,9 +50,10 @@ Descarga o clona el código fuente. Readmeistry usa el [formato Agent Skills](ht
 
 Sustituye una copia anterior para evitar entradas duplicadas. Abre el repositorio en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
-## Tu primer README
-
 <a name="primer-readme"></a>
+<a name="tu-primer-readme"></a>
+
+## ✍️ Tu primer README
 
 En el repositorio de destino, indica a quién va dirigido el README, qué debería poder hacer esa persona al empezar y qué alcance tiene la edición. En Codex, invoca la skill así.
 
@@ -62,7 +67,9 @@ Revisa claro y oscuro, en móvil y en PC.
 
 Para una auditoría, pide `$readmeistry Revisa README.md sin editar archivos.` Para un cambio acotado, indica la sección, por ejemplo `$readmeistry Corrige la instalación y conserva el resto.`
 
-## Método de trabajo
+<a name="método-de-trabajo"></a>
+
+## 🧭 Método de trabajo
 
 <p align="center"><img src="assets/readme/proof-flow.svg" width="880" alt="Cuatro pictogramas conectados representan la inspección del repositorio, la dirección artística, la composición y la revisión visual"></p>
 
@@ -71,7 +78,9 @@ Para una auditoría, pide `$readmeistry Revisa README.md sin editar archivos.` P
 3. **Componer toda la página.** Los diseños completos usan Showcase por defecto, con ilustraciones originales en la apertura y en el cuerpo. Mantener la instalación, los ejemplos y los enlaces en Markdown nativo o HTML compatible con GitHub.
 4. **Verificar e iterar.** Comprobar afirmaciones, rutas y comandos, revisar la página renderizada y mejorar el elemento visual más débil. Registrar las comprobaciones ejecutadas.
 
-## Recursos gráficos y referencias
+<a name="recursos-gráficos-y-referencias"></a>
+
+## 🎨 Recursos y referencias
 
 Las instrucciones de la skill se pueden seguir sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior.
 
@@ -82,7 +91,9 @@ Las instrucciones de la skill se pueden seguir sin Python ni Pillow. Las herrami
 | Crear un gráfico con datos de un CSV | [Herramienta de gráficos](scripts/chart_svg.py) · [Visualización de datos](references/data-visualization.md) |
 | Elegir una estructura o estudiar otros proyectos | [Estructuras de README](references/structure.md) · [Catálogo de referencias](references/catalog.md) · [Galería de ejemplos](examples/README.md) |
 
-## Validación y contribuciones
+<a name="validación-y-contribuciones"></a>
+
+## 🔎 Validación y contribuciones
 
 Ejecuta los validadores locales y las pruebas unitarias desde la raíz de este repositorio. Para incluir las pruebas ráster, ten disponibles las dependencias visuales indicadas arriba.
 

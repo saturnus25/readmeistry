@@ -5,7 +5,9 @@
 <p align="center"><a href="#install"><strong>Install →</strong></a> · <a href="#gallery">Gallery</a> · <a href="#first-readme">First README</a></p>
 <p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="A folded-paper R with a coral-tinted diagonal stroke on a lavender proof sheet"></p>
 
-## Gallery
+<a name="gallery"></a>
+
+## 🖼️ Gallery
 
 ### This README, before and after
 
@@ -29,7 +31,9 @@
 
 These repository examples are teaching studies. The before-and-after above records this Codex session and is a single design case.
 
-## Install
+<a name="install"></a>
+
+## 📦 Install
 
 Download or clone the source. Readmeistry uses the [Agent Skills format](https://agentskills.io/specification). Follow your agent's installation instructions and keep `SKILL.md` directly inside `readmeistry`, alongside `references/`, `assets/` and `scripts/`.
 
@@ -46,9 +50,10 @@ Download or clone the source. Readmeistry uses the [Agent Skills format](https:/
 
 Replace an older copy to avoid duplicate entries. Open the repository in Codex and look for `$readmeistry` in the skill picker. If it doesn't appear, restart Codex. [Official Codex skill guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
-## Your first README
-
 <a name="first-readme"></a>
+<a name="your-first-readme"></a>
+
+## ✍️ Your first README
 
 In the target repository, start with a prompt that names the audience, the first thing they should be able to do and the scope of the edit. In Codex, invoke the skill like this.
 
@@ -62,7 +67,9 @@ dark previews on desktop and mobile.
 
 For a review only, ask `$readmeistry Audit README.md without editing files.` For a narrow change, name the section, for example `$readmeistry Fix the installation section and preserve the rest.`
 
-## The workflow
+<a name="the-workflow"></a>
+
+## 🧭 The workflow
 
 <p align="center"><img src="assets/readme/proof-flow.svg" width="880" alt="Four connected pictograms show repository inspection, art direction, page composition and render review"></p>
 
@@ -71,7 +78,9 @@ For a review only, ask `$readmeistry Audit README.md without editing files.` For
 3. **Compose the whole page.** Full designs use Showcase by default, with original opening and body artwork. Keep installation, examples and links in native Markdown or GitHub-supported HTML.
 4. **Verify and revise.** Check claims, paths and commands, then inspect the render and improve the weakest visual. Report which checks actually ran.
 
-## Graphics and references
+<a name="graphics-and-references"></a>
+
+## 🎨 Graphics and references
 
 The skill instructions require neither Python nor Pillow. The bundled tools are optional and run locally. Python 3.9+ runs the standard-library helpers. Raster composition and inspection also need Pillow 10.1+. The [CI requirements file](requirements-visual.txt) pins Pillow 12.3.0, which requires Python 3.10+.
 
@@ -82,7 +91,9 @@ The skill instructions require neither Python nor Pillow. The bundled tools are 
 | Plot evidence from a CSV | [Chart helper](scripts/chart_svg.py) · [Data visualization](references/data-visualization.md) |
 | Choose a layout or study other projects | [README structures](references/structure.md) · [Reference catalogue](references/catalog.md) · [Example gallery](examples/README.md) |
 
-## Checks and contributions
+<a name="checks-and-contributions"></a>
+
+## 🔎 Checks and contributions
 
 From this repository's root, run the offline validators and unit tests. To include the raster tests, have the visual dependencies above available.
 
