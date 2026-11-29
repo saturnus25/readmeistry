@@ -23,7 +23,7 @@
   </picture>
 </p>
 
-**Supplied 1.6.1 archive → This Codex redesign.** Both crops are local renders of the English Markdown. The new opening puts the name, purpose and install link before the artwork. [Open the comparison at full size](assets/readme/readme-proof-en.webp).
+**Before: original README → After: redesigned with Readmeistry** Both crops are local renders of the English Markdown. The new opening puts the name, purpose and install link before the artwork. [Open the comparison at full size](assets/readme/readme-proof-en.webp).
 
 ### Swatch Studio · a window over a composed backdrop
 
@@ -39,8 +39,6 @@ These repository examples are teaching studies. The before-and-after above recor
 <a name="install"></a>
 
 ## 📦 Install
-
-While the repository is private, use a GitHub account with access. If you use GitHub CLI, sign in with `gh auth login`.
 
 ### Global install with npm
 
