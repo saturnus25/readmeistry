@@ -35,20 +35,50 @@ Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba 
 
 ## 📦 Instalación
 
-Descarga o clona el código fuente. Readmeistry usa el [formato Agent Skills](https://agentskills.io/specification). Sigue las instrucciones de instalación de tu agente y coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`.
+Mientras el repositorio sea privado, usa una cuenta de GitHub con acceso. Si usas GitHub CLI, inicia sesión con `gh auth login`.
 
-**En Codex**, copia la carpeta `readmeistry` a una de estas ubicaciones.
+### Con npm
 
-**Windows · usuario**<br>
-`%USERPROFILE%\.agents\skills\readmeistry\`
+Con Node.js 22.20 o posterior y Git, ejecuta este comando desde el proyecto donde quieras usar la skill.
 
-**macOS o Linux · usuario**<br>
-`~/.agents/skills/readmeistry/`
+```sh
+npx --yes skills@1.9.1 add saturnus25/readmeistry --agent codex --skill readmeistry --copy --yes
+```
 
-**Un repositorio**<br>
-`.agents/skills/readmeistry/` en la raíz del repositorio de destino
+Añade `--global` para instalarla para tu usuario en todos los proyectos. Usa `--agent codex claude-code` para instalarla en ambos, o selecciona otro agente compatible. [Opciones de Skills CLI y acceso a repositorios privados](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#private-repositories) · [Agentes compatibles](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
-Sustituye una copia anterior para evitar entradas duplicadas. Abre el repositorio en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+### Con GitHub CLI
+
+Con Git y GitHub CLI instalados, ejecuta este comando en PowerShell, Bash o Zsh para instalarla para tu usuario de Codex.
+
+```sh
+gh repo clone saturnus25/readmeistry "$HOME/.agents/skills/readmeistry"
+```
+
+Para actualizar una instalación hecha con Git, ejecuta lo siguiente.
+
+```sh
+git -C "$HOME/.agents/skills/readmeistry" pull --ff-only
+```
+
+<details>
+<summary>Git directo, Codex CLI e instalación manual</summary>
+
+**Con credenciales de Git configuradas**, clona directamente.
+
+```sh
+git clone https://github.com/saturnus25/readmeistry.git "$HOME/.agents/skills/readmeistry"
+```
+
+Puedes usar `git@github.com:saturnus25/readmeistry.git` como origen si te autenticas por SSH en GitHub.
+
+**Desde Codex iniciado con npm**, ejecuta `npx @openai/codex` y pídele que instale Readmeistry para tu usuario con el comando de GitHub CLI de arriba. [Guía oficial de Codex CLI](https://developers.openai.com/codex/cli).
+
+**Para una instalación manual o limitada a un proyecto en Codex**, copia `readmeistry` dentro de `~/.agents/skills/` para tu usuario, o dentro de `.agents/skills/` en la raíz del repositorio para ese proyecto. En otro agente, sigue sus instrucciones para instalar una [Agent Skill](https://agentskills.io/specification). Coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`.
+
+</details>
+
+Si instalaste Readmeistry copiando la carpeta, mueve esa copia a otra ubicación antes de usar otro método. Abre tu proyecto en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
 <a name="primer-readme"></a>
 <a name="tu-primer-readme"></a>
