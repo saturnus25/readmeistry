@@ -6,6 +6,7 @@ import re
 import sys
 from collections import Counter
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -22,6 +23,8 @@ def scan(text):
     lines, headings, errors = [], [], []
     fence = None
     comment = False
+    image_tag = False
+    html_depth = 0
     for n, line in enumerate(text.splitlines(), 1):
         match = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
         if match and not comment:
@@ -32,7 +35,10 @@ def scan(text):
             if fence and marks[0] == fence[0] and len(marks) >= fence[1] and not tail.strip():
                 fence = None
                 continue
-        if fence or line.startswith(('    ', '\t')):
+        if fence:
+            continue
+        # Preserve indented HTML image/source tags in common <picture> blocks.
+        if line.startswith(('    ', '\t')) and not image_tag and html_depth == 0:
             continue
         visible = ''
         rest = line
@@ -48,6 +54,12 @@ def scan(text):
                 if not sep:
                     break
                 comment = True
+        for tag in re.finditer(r'<(/?)(?:picture|p|div|table|details|figure|a|h[1-6])\b[^>]*>', visible, re.I):
+            html_depth = max(0, html_depth + (-1 if tag[1] else 1))
+        if image_tag and '>' in visible:
+            image_tag = False
+        if re.search(r'<(?:img|source)\b[^>]*$', visible, re.I):
+            image_tag = True
         h = re.match(r'^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$', visible)
         if h:
             headings.append((n, len(h[1]), h[2]))
@@ -80,9 +92,107 @@ def anchors(lines, headings):
     return result
 
 
+
+def visible_source(lines):
+    """Remove simple inline code and retain original source line numbers."""
+    return [(n, re.sub(r'(`+)(.*?)\1', '', line)) for n, line in lines]
+
+
+def image_uses(lines):
+    """Yield (line, alt or None, target or None, syntax) for common GFM images.
+
+    This is deliberately not a full Markdown parser. Reference definitions alone
+    are not image uses; inline code and fenced blocks have already been excluded.
+    """
+    visible = visible_source(lines)
+    refs = {}
+    def key(label):
+        return ' '.join(label.casefold().split())
+    for n, line in visible:
+        m = re.match(r'^ {0,3}\[([^]]+)\]:\s*(<[^>]+>|\S+)', line)
+        if m:
+            refs.setdefault(key(m[1]), m[2])
+    for n, line in visible:
+        for m in re.finditer(r'(?<!\\)!\[([^]\n]*)\](?:\(\s*(<[^>]*>|[^\s)]*)[^)]*\)|\[([^]\n]*)\])?', line):
+            alt, target, label = m.groups()
+            if target is not None:
+                yield n, alt, target, 'Markdown'
+            elif label is not None:
+                yield n, alt, refs.get(key(label or alt)), 'Markdown reference'
+            elif key(alt) in refs:
+                yield n, alt, refs[key(alt)], 'Markdown reference'
+    markup = '\n'.join(line for _, line in visible)
+    class Images(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.items = []
+        def handle_starttag(self, tag, attrs):
+            if tag.lower() != 'img':
+                return
+            row = self.getpos()[0] - 1
+            if row < len(visible):
+                values = dict(attrs)
+                decorative = values.get('role') in ('presentation', 'none') or values.get('aria-hidden') == 'true'
+                self.items.append((visible[row][0], values.get('alt'), values.get('src'), 'HTML decorative' if decorative else 'HTML'))
+    parser = Images()
+    parser.feed(markup)
+    yield from parser.items
+
+
+def fenced_blocks(raw):
+    """Yield closed fenced blocks; ignore HTML comments and nested fences."""
+    fence = None
+    body = []
+    comment = False
+    for line in raw.splitlines():
+        if fence is not None:
+            m = re.match(r'^ {0,3}(`{3,}|~{3,})\s*$', line)
+            if m and m[1][0] == fence[0] and len(m[1]) >= fence[1]:
+                yield fence[2], '\n'.join(body)
+                fence, body = None, []
+            else:
+                body.append(line)
+            continue
+        # A comment can contain illustrative Markdown; do not count it.
+        if comment:
+            if '-->' not in line: continue
+            line = line.split('-->', 1)[1]
+            comment = False
+        if '<!--' in line:
+            line, rest = line.split('<!--', 1)
+            comment = '-->' not in rest
+        m = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if m and (m[1][0] != '`' or '`' not in m[2]):
+            info = m[2].strip().split()
+            fence = (m[1][0], len(m[1]), info[0].lower() if info else '')
+
+
+def has_native_content(lines, headings, raw=''):
+    """Reject image-only/heading-only stubs, not short but useful READMEs.
+
+    A native action link or prose is sufficient; a heading or image alt alone
+    is not. Fenced commands are handled separately by the caller if relevant.
+    """
+    heading_lines = {n for n, _, _ in headings}
+    # Strip multiline HTML tags before testing content; attributes are not prose.
+    source = '\n'.join(line if n not in heading_lines and not re.match(r'^ {0,3}\[[^]]+\]:', line) else '' for n, line in lines)
+    source = re.sub(r'<[^>]+>', '', source)
+    source = re.sub(r'!\[[^]]*\](?:\([^)]*\)|\[[^]]*\])?', '', source)
+    source = re.sub(r'\[([^]]*)\]\([^)]*\)', r'\1', source)
+    if any(c.isalnum() for c in unescape(source)):
+        return True
+    # A useful native code example may be the entire README of a tiny project.
+    # Do not count Mermaid or HTML comments as prose/commands.
+    for language, body in fenced_blocks(raw):
+        if language != 'mermaid' and any(c.isalnum() for c in body):
+            return True
+    return False
+
+
 def check(path):
     path = Path(path).resolve()
-    lines, headings, issues = scan(path.read_text(encoding='utf-8-sig'))
+    raw = path.read_text(encoding='utf-8-sig')
+    lines, headings, issues = scan(raw)
     own_anchors = anchors(lines, headings)
     h1 = sum(level == 1 for _, level, _ in headings)
     if h1 != 1:
@@ -90,10 +200,20 @@ def check(path):
     for a, b in zip(headings, headings[1:]):
         if b[1] > a[1] + 1:
             issues.append(('WARN', b[0], 'Heading level jumps; check hierarchy.'))
+    uses = list(image_uses(lines))
+    if uses and not has_native_content(lines, headings, raw):
+        issues.append(('ERROR', 1, 'Image-only README: add meaningful native text or actionable instructions.'))
+    for n, alt, target, syntax in uses:
+        if alt is None:
+            issues.append(('WARN', n, f'{syntax} image without alt attribute.'))
+        elif not unescape(alt).strip() and syntax != 'HTML decorative':
+            issues.append(('WARN', n, f'{syntax} image has empty alt text; use descriptive alt for informative images, or confirm it is purely decorative.'))
+        if not target or not unescape(target.strip('<> ')).strip():
+            issues.append(('ERROR', n, f'{syntax} image has an empty or unresolved source.'))
     for n, original in lines:
         # Strip simple code spans. Complex nested syntax remains outside our scope.
         line = re.sub(r'(`+)(.*?)\1', '', original)
-        if re.search(r'\b(?:YOUR_PROJECT|PROJECT_NAME|VERIFIED_[A-Z_]+|github_username|repo_name|ENTER YOUR API|TODO:|FIXME:)\b', line):
+        if re.search(r'\b(?:YOUR_PROJECT|PROJECT_NAME|VERIFIED_[A-Z_]+|github_username|repo_name|ENTER YOUR API)\b|\b(?i:TODO|FIXME)\s*:', line):
             issues.append(('WARN', n, 'Possible template residue.'))
         if '\u2014' in line:
             issues.append(('WARN', n, 'Em dash in prose; review project style.'))
@@ -101,10 +221,8 @@ def check(path):
             issues.append(('WARN', n, 'Possible vague promotional phrase.'))
         if re.search(r'<(?:script|iframe|style|object|embed|svg|foreignObject)\b|\s(?:style|on\w+)\s*=', line, re.I):
             issues.append(('WARN', n, 'Possible unsupported/unsafe HTML; review GitHub rendering.'))
-        for img in re.findall(r'<img\b[^>]*>', line, re.I):
-            if not re.search(r'\balt\s*=', img, re.I):
-                issues.append(('WARN', n, 'HTML image without alt attribute.'))
-        targets = re.findall(r'!?\[[^\]\n]+\]\(\s*(<[^>]+>|[^\s)]+)', line)
+        targets = re.findall(r'!?\[[^\]\n]*\]\(\s*(<[^>]+>|[^\s)]+)', line)
+        targets += [t for row, _, t, _ in uses if row == n and t]
         targets += re.findall(r'''(?:src|href)\s*=\s*["']([^"']+)["']''', line, re.I)
         targets += [v.split()[0] for v in re.findall(r'''srcset\s*=\s*["']([^"']+)["']''', line, re.I) if v.strip() and ',' not in v]
         ref = re.match(r'^ {0,3}\[[^]]+\]:\s*(<[^>]+>|\S+)', line)

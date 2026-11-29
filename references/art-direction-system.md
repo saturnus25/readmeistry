@@ -1,10 +1,58 @@
-> The mandatory showcase contract in [SKILL.md](../SKILL.md) takes precedence. See [visual production](visual-production.md).
-
 # Art direction system
 
 ## Design contract
 
 Before drafting, identify the audience, intended emotional response, project-specific motif, main action, palette (primary, secondary, neutral), icon family, visual sequence and asset budget. Keep this brief outside the published README. If the project already has a brand, use its actual colors and forms. If no brand exists, invent an original decorative identity, not a fictional product logo or screenshot. Ask only if an irreversible brand decision is needed. New documentation-only assets are in scope by default for a full README or redesign unless the user forbids them.
+
+## Working brief: translate the brief into design decisions
+
+Record a compact working brief privately; do not make the user fill in a form for routine design choices:
+
+| Decision | Question to resolve |
+| --- | --- |
+| Product truth | What does the actual software do, and what must not be implied? |
+| Audience | Who is deciding whether to install, use, contribute or trust it? |
+| Desired feeling | Which visual qualities did the user request: sweet, iconic, lively, polished, powerful, calm? |
+| Existing identity | Which logo, UI palette, typography, shapes and recurring motifs should survive? |
+| Signature | What will be memorable after one glance? A silhouette, material, graphic metaphor, layout or visual rhythm? |
+| First action | What should the reader do next, and where does the action appear? |
+| Focal images | Which existing images prove or explain the product? What new assets could make it clearer? |
+| Constraints | GitHub rendering, light/dark, mobile, text, permissions, runtime, privacy and asset budget. |
+
+Translate adjectives into *properties*, never arbitrary subject matter. Sweet can be soft contrast, warm accents, pleasant spacing, expressive color and delightful details; it is not a request for food. Iconic means a distinctive identity, not necessarily a giant logo. Professional means intentional, truthful, readable and well finished; it does not mean visually sterile. Minimal does not mean no art, and a technical subject does not require muted color.
+
+## Explore alternatives before committing
+
+For a full redesign, consider at least two genuinely different compositions, not merely two colorways. For example:
+
+- A compact mark and expressive hero followed by a real app capture on a layered backdrop.
+- A floating product screenshot as the hero, a small wordmark, and an evidence-led infographic in the body.
+- A terminal-led cover with a distinct type treatment and a technical motif in the margins.
+- An asymmetric arrangement of a small visual next to an explanatory block, then a larger sequential workflow.
+
+Choose based on project identity, first-use clarity and visual effect. Do not copy a reference image literally, alter logos just for novelty, or treat a prebuilt generator as the final aesthetic answer. If initial variants feel interchangeable between unrelated projects, design a better concept rather than renaming the same asset.
+
+## Compose as a sequence of visual beats
+
+Imagine a narrow editorial page rather than a free-layout website. GitHub owns the main typography and margins. Put extra design into safe standalone graphics and use native Markdown for editable content. Think in beats:
+
+1. Arrival: clear name, concise promise, distinctive visual moment, one primary action.
+2. Recognition: an actual screenshot, short verified example, useful diagram or focal feature.
+3. Orientation: a compact set of icon-led concepts, choices or capabilities.
+4. First success: instructions that remain copyable, readable and technically complete.
+5. Discovery: detail, evidence, comparisons, diagrams, secondary tools and links as justified.
+6. Closure: relevant links, license and contribution or support information.
+
+This is not a required section order. Installation-first may be better for a CLI. A showcase app may benefit from a screenshot first. Long command sequences deserve room. Use native formatting, typographic symbols, icon-led lists, purposeful emphasis and pictograms to vary rhythm. A README that becomes a wall of equally weighted headings or tables after the hero is unfinished.
+
+## Visual language: color, form, material and motion
+
+- Palette roles: choose base, dominant brand color, accent, neutral and semantic colors only as needed. Derive a darker/lighter family from brand tones, not unrelated colors from a default template. Status colors have meaning; do not confuse decorative green with a passed security check.
+- Shape language: a scanner can suggest lenses, beams, layered evidence cards or trace lines; a terminal tool can use grid, cursor and pane geometry; a package manager can use containers, paths and modular blocks. Avoid obvious clichés if the product already has a stronger motif.
+- Material: translucent color fields, soft shadows, translucent layers, crisp outlines, subtle grain, light beams, paper-like panels, or abstract geometric surfaces can add finish. Select the properties that suit the identity; not all at once.
+- Type in assets: use an available readable font, deliberate type scale, spacing and contrast. Native Markdown carries essential text and real commands. Do not manufacture a pixelated poster of the entire README.
+- Symbols: use actual meaningful emoji, consistent pictograms or editorial glyphs, not an arbitrary sparkle on every line. A colorful README can still be serious. Do not make icons carry indispensable information without text.
+- Motion: a real short demonstration can clarify interaction; animation purely for novelty can distract and inflate the repo. Use a static alternative and caption; avoid flashing and auto-looping motion as essential evidence.
 
 ## Choose a visual language, not a generic template
 
@@ -22,10 +70,9 @@ These colors are illustrative accents, not validated text/background pairs. Test
 
 ## Visual intensity and selection
 
-- **Expressive:** a recognizable opening composition, coherent palette, intentional symbols, at least two complementary visual techniques and a body that still feels designed. For short projects one excellent composition can satisfy this without extra artwork.
-- **Showcase (default for new READMEs and full rewrites):** design a signature motif, strong visual opening, two or three distinct moments of visual delight, and a consistent closing. Use original assets if appropriate. Prioritize a memorable reading experience over raw ornament count.
-- **Restrained:** use when existing branding, explicit instructions, audience or very small scope demand it. Do not equate professional with colorless.
-- **Documentation-only:** if asset creation is out of scope, use meaningful symbols, clean composition, Markdown and existing artwork. Report the constraint rather than faking colors with unsupported HTML.
+[SKILL.md](../SKILL.md) owns the profile definitions and their defaults. The following examples explain how to apply them.
+
+For Showcase, compare genuinely different opening concepts and create meaningful visuals through the body. Expressive can use one excellent composition and thoughtful native typography for a small project. Restrained does not mean visually sterile, and Documentation-only is not an excuse to fake artwork. The project and brief decide which techniques to use; there is no compulsory emoji, badge or accent count.
 
 ## Techniques: choose what actually earns its space
 
@@ -48,11 +95,11 @@ Use original geometry and system fonts in standalone SVG with viewBox, no script
 
 ## Accessibility and visual acceptance
 
-Use WCAG contrast guidance as a target: 4.5:1 for normal text and 3:1 for large text; meaningful graphical elements should be distinguishable. Use alt text for informative visuals, empty alt for purely decorative images, and readable link text for linked badges. Check both light/dark and narrow width (around 375 CSS pixels), no horizontal scrolling except code/table content that genuinely needs it. Render the real Markdown if authorized and possible, not a custom website substituting for it. Inspect the first screen at roughly 1280x800 as a heuristic. Check the fallback asset separately. If a render is unavailable say so.
+Use WCAG contrast guidance as a target: 4.5:1 for normal text and 3:1 for large text; meaningful graphical elements should be distinguishable. Use alt text for informative visuals. Purely decorative HTML images can use `alt=""` with `role="presentation"` or `aria-hidden="true"` when supported; the checker warns about unmarked empty alt text for review. Use readable link text for linked badges. Check both light/dark and narrow width (around 375 CSS pixels), no horizontal scrolling except code/table content that genuinely needs it. Render the real Markdown if authorized and possible, not a custom website substituting for it. Inspect the first screen at roughly 1280x800 as a heuristic. Check the fallback asset separately. If a render is unavailable say so.
 
-## Compare before passing
+## Review
 
-Imagine the project with its name removed. If the opening could be pasted into any unrelated repo unchanged, revise its motif or composition. If removing all decoration reveals that the reader cannot install or use it, fix the content first. If two plausible layouts exist, choose the one with better first-use clarity and stronger project identity. Do not demand needless variants from the user. Never score taste by counting emoji or badges.
+Use the canonical [review and acceptance guide](quality-gate.md), and the [production playbook](production-playbook.md) for medium selection. See [alignment and balance](alignment-and-balance.md) for screenshot geometry, not a house style.
 
 References: [GitHub formatting](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax), [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [GitHub markup](https://github.com/github/markup).
 

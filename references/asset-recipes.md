@@ -22,7 +22,7 @@ Use a well-proportioned viewBox and actual dimensions. Provide a background when
 1. Inventory, inspect and identify source/license for real assets. Preserve existing source files.
 2. Plan dimensions and motif. Draw two variants if the first looks stock; select based on brand fit, clarity and mobile scale.
 3. Create files under an existing docs asset directory. Use semantic filenames (`findings-framed.png`, `evidence-flow.svg`), not `image1.png`.
-4. Embed assets with relative paths, descriptive alt text for informative art, empty alt for purely decorative art, and a nearby equivalent for complex diagrams.
+4. Embed assets with relative paths, descriptive alt text for informative art, explicitly marked decorative HTML images where empty alt is appropriate (see [accessibility](art-direction-system.md#accessibility-and-visual-acceptance)), and a nearby equivalent for complex diagrams.
 5. Open the actual generated file and examine its content, clipping, contrast, alignment, typography, theme and compression. Do not ship an asset merely because XML parses.
 6. Remove unused generated files from the change set (never delete existing user assets without permission). Keep raw capture available when needed for inspection.
 

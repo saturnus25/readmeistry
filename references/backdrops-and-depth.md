@@ -16,7 +16,7 @@ From back to front:
 4. **Contact shadow:** tighter and less blurred beneath the subject. It anchors the window to the imagined surface. Do not make it a thick black outline.
 5. **Subject:** actual screenshot, terminal frame, product image or other foreground, with optional fine rim for separation. Preserve the underlying pixels and content. Do not filter the UI itself to match a color palette.
 
-The backdrop is not a clipping parent for the shadows or window. Center a lone window in the panel by default; only the shadow may extend beyond the panel without an explicit compositional reason. Clip only the backdrop and draw shadows on the outer canvas. See [alignment and balance](alignment-and-balance.md). PNG alpha is the reliable way to preserve transparency and soft edge pixels without custom README CSS. A JPEG cannot retain alpha.
+The backdrop is not a clipping parent for the shadows or window. Clip only the backdrop and draw shadows on the outer canvas. See [alignment and balance](alignment-and-balance.md). PNG alpha is the reliable way to preserve transparency and soft edge pixels without custom README CSS. A JPEG cannot retain alpha.
 
 ## Make the visible margins matter
 

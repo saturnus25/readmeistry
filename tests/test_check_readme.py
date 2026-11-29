@@ -31,7 +31,7 @@ class ReadmeTests(unittest.TestCase):
 
     def test_existing_asset(self):
         (self.root / 'a b.png').touch()
-        self.assertEqual(self.findings('# X\n![A](a%20b.png)'), [])
+        self.assertEqual(self.findings('# X\nA real description.\n![A](a%20b.png)'), [])
 
     def test_fenced_example_not_checked(self):
         self.assertEqual(self.findings('# X\n````md\n```\n[bad](missing)\n````'), [])
@@ -76,7 +76,7 @@ class ReadmeTests(unittest.TestCase):
         self.assertTrue(self.has('# X\n<img src="https://example.org/a">', 'without alt'))
 
     def test_decorative_alt(self):
-        self.assertEqual(self.findings('# X\n<img src="https://example.org/a" alt="">'), [])
+        self.assertEqual(self.findings('# X\nA real description.\n<img src="https://example.org/a" alt="" role="presentation">'), [])
 
     def test_unsafe_scheme(self):
         self.assertTrue(self.has('# X\n<a href="javascript:alert(1)">x</a>', 'Unsafe', 'ERROR'))
@@ -100,6 +100,42 @@ class ReadmeTests(unittest.TestCase):
             rc = main([str(self.path), '--strict', '--json'])
         self.assertEqual(rc, 1)
         self.assertEqual(json.loads(out.getvalue())[0]['level'], 'WARN')
+
+    def test_todo_fixme_before_space(self):
+        for marker in ('TODO: write', 'FIXME: repair', 'TODO:x', 'FIXME : repair', 'TODO:'):
+            with self.subTest(marker=marker):
+                self.assertTrue(self.has('# X\n'+marker, 'template residue', 'WARN'))
+
+    def test_template_markers_in_code_not_reported(self):
+        self.assertEqual(self.findings('# X\n`TODO: example`\n```text\nFIXME: example\n```\n<!-- TODO: internal -->'), [])
+
+    def test_empty_markdown_alt_and_missing_source(self):
+        self.assertTrue(self.has('# X\nPurpose.\n![]()', 'empty alt', 'WARN'))
+        self.assertTrue(self.has('# X\nPurpose.\n![]()', 'empty or unresolved source', 'ERROR'))
+
+    def test_empty_alt_still_checks_local_path(self):
+        self.assertTrue(self.has('# X\nPurpose.\n![](missing.png)', 'not found', 'ERROR'))
+
+    def test_reference_image_empty_alt(self):
+        self.assertTrue(self.has('# X\nPurpose.\n![][hero]\n[hero]: https://example.org/a.png', 'empty alt', 'WARN'))
+
+    def test_multiline_html_alt(self):
+        self.assertTrue(self.has('# X\nPurpose.\n<picture>\n    <img\n      src="https://example.org/a.png"\n      alt=" ">\n</picture>', 'empty alt', 'WARN'))
+
+    def test_html_empty_src(self):
+        self.assertTrue(self.has('# X\nPurpose.\n<img src="" alt="A">', 'empty or unresolved source', 'ERROR'))
+
+    def test_image_only_stub_is_rejected(self):
+        self.assertTrue(self.has('# X\n![Hero](https://example.org/a.png)\n## More\n![Body](https://example.org/b.png)', 'Image-only', 'ERROR'))
+
+    def test_multiline_image_attributes_are_not_native_content(self):
+        self.assertTrue(self.has('# X\n<img\n    src="https://example.org/a.png"\n    alt="Hero">', 'Image-only', 'ERROR'))
+
+    def test_minimal_code_and_art_can_be_valid(self):
+        self.assertEqual(self.findings('# X\n![Hero](https://example.org/a.png)\n```sh\n    example --help\n```'), [])
+
+    def test_inline_image_example_is_not_an_actual_use(self):
+        self.assertEqual(self.findings('# X\n`![]()`'), [])
 
     def test_missing_file_exit(self):
         with contextlib.redirect_stderr(io.StringIO()):

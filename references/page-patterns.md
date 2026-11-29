@@ -25,7 +25,7 @@ These are narrative patterns, not layout templates. Blend patterns when useful. 
 - A custom path/diagram that tells the mechanism in 2-5 stages, with native explanation for critical meaning. An actual benchmark plot with method and data source.
 - A screenshot storyboard for first use or comparison; no more than the number of frames required to understand the task. Same scale where comparison requires it.
 - A narrow decorative divider only when it creates a real transition. A distinctive section label can be a symbol or a custom small pictogram; don't stamp the same icon everywhere.
-- A compact technical area with plain, readable code, clear conditions, examples, and collapsible secondary details. Installation should not require hunting through a gallery.
+- A compact technical area with plain, readable code, clear conditions, examples, and optionally collapsible secondary details (a default suggestion, not a requirement). Installation should not require hunting through a gallery.
 - A calm ending with links, contribution/license facts and optional small brand motif, not a generic motivational slogan.
 
 ## Layout mechanics that survive

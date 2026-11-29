@@ -172,44 +172,106 @@ def open_source(source):
         return ImageOps.exif_transpose(raw).convert('RGBA')
 
 
-def add_subject(canvas, img, spec):
-    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+def fitted_geometry(canvas_size, image_size, spec):
     if not isinstance(spec,dict) or set(spec)-{'source','box','radius','edge','shadow','upscale'}:
         raise ValueError('Unknown subject property')
-    W,H=canvas.size; x0,y0,x1,y1=pixel_box(rect(spec['box'],'subject box'),W,H)
+    W,H=canvas_size; x0,y0,x1,y1=pixel_box(rect(spec['box'],'subject box'),W,H)
     upscale=spec.get('upscale',False)
     if not isinstance(upscale,bool): raise ValueError('upscale must be boolean')
-    scale=min((x1-x0)/img.width,(y1-y0)/img.height, float('inf') if upscale else 1)
+    iw,ih=image_size
+    scale=min((x1-x0)/iw,(y1-y0)/ih, float('inf') if upscale else 1)
     if scale<=0: raise ValueError('Subject too small')
-    w,h=max(1,round(img.width*scale)),max(1,round(img.height*scale))
+    w,h=max(1,round(iw*scale)),max(1,round(ih*scale))
+    return x0+(x1-x0-w)//2,y0+(y1-y0-h)//2,w,h
+
+
+def shadow_layers(spec, w, h):
+    shadow=spec.get('shadow',{})
+    if not isinstance(shadow,dict) or set(shadow)-{'color','ambient','contact'}: raise ValueError('Unknown shadow property')
+    rgb=color(shadow.get('color','#000000'))
+    default={'ambient':{'blur':max(6,round(min(w,h)*.044)),'dx':0,'dy':max(2,round(min(w,h)*.045)),'opacity':.48},'contact':{'blur':max(2,round(min(w,h)*.010)),'dx':0,'dy':max(1,round(min(w,h)*.013)),'opacity':.28}}
+    layers=[]
+    for name in ('ambient','contact'):
+        layer=shadow.get(name,default[name])
+        if not isinstance(layer,dict) or set(layer)!={'blur','dx','dy','opacity'}: raise ValueError('Invalid shadow properties')
+        blur=number(layer['blur'],0,160,'shadow blur'); dx=integer(layer['dx'],-400,400,'shadow dx');dy=integer(layer['dy'],-400,400,'shadow dy');opacity=number(layer['opacity'],0,1,'shadow opacity')
+        layers.append((name,blur,dx,dy,opacity))
+    return rgb,layers
+
+
+def edge_params(spec):
+    edge=spec.get('edge')
+    if edge is None: return None
+    if not isinstance(edge,dict) or set(edge)!={'color','opacity','width'}: raise ValueError('Invalid edge properties')
+    return integer(edge['width'],1,4,'edge width'),(*color(edge['color']),round(number(edge['opacity'],0,1,'edge opacity')*255))
+
+
+def clipping_problem(canvas_size, geometry, spec):
+    W,H=canvas_size; x,y,w,h=geometry
+    _,layers=shadow_layers(spec,w,h)
+    edge=edge_params(spec)
+    for name,blur,dx,dy,opacity in layers:
+        if opacity and (x+dx-3*blur<0 or y+dy-3*blur<0 or x+w+dx+3*blur>W or y+h+dy+3*blur>H):
+            return f'{name} shadow would be clipped; enlarge canvas, reduce blur or shrink/reposition subject'
+    if edge is not None:
+        ew,rgba=edge
+        if rgba[3] and (x-ew<0 or y-ew<0 or x+w+ew>W or y+h+ew>H):
+            return 'Outer edge would be clipped; enlarge canvas or reduce outline'
+    return None
+
+
+def fit_centered_effects(canvas_size, image_size, spec):
+    """Shrink only the centered envelope, keeping aspect ratio, center and effects.
+
+    Free placement remains strict. Search the largest feasible centered envelope
+    using the same fitted pixel geometry and clipping predicate as the renderer.
+    """
+    geometry=fitted_geometry(canvas_size,image_size,spec)
+    if not clipping_problem(canvas_size,geometry,spec): return spec,False
+    x,y,bw,bh=rect(spec['box'],'subject box'); cx=x+bw/2;cy=y+bh/2
+    def candidate(scale):
+        w,h=bw*scale,bh*scale
+        return dict(spec,box=[cx-w/2,cy-h/2,w,h])
+    # Shrink iteratively first, because a very small or off-center stage may
+    # leave no feasible space for explicit fixed-pixel effects.
+    hi=1.; low=None
+    for step in range(1,65):
+        factor=.94**step
+        item=candidate(factor)
+        try: g=fitted_geometry(canvas_size,image_size,item)
+        except ValueError: break
+        if not clipping_problem(canvas_size,g,item):
+            low=factor; break
+        hi=factor
+    if low is None:
+        raise ValueError('Centered subject cannot fit with its requested shadow/edge; enlarge canvas or reduce the explicit effects')
+    for _ in range(24):
+        mid=(low+hi)/2; item=candidate(mid)
+        if clipping_problem(canvas_size,fitted_geometry(canvas_size,image_size,item),item): hi=mid
+        else: low=mid
+    return candidate(low),True
+
+
+def add_subject(canvas, img, spec):
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+    W,H=canvas.size; x,y,w,h=fitted_geometry(canvas.size,img.size,spec)
+    problem=clipping_problem(canvas.size,(x,y,w,h),spec)
+    if problem: raise ValueError(problem)
     if img.size!=(w,h): img=img.resize((w,h),Image.Resampling.LANCZOS)
-    x=x0+(x1-x0-w)//2;y=y0+(y1-y0-h)//2
     radius=integer(spec.get('radius',10),0,200,'subject radius'); r=min(radius,w//2,h//2)
     mask=Image.new('L',(w,h));ImageDraw.Draw(mask).rounded_rectangle((0,0,w-1,h-1),radius=r,fill=255)
     img.putalpha(ImageChops.multiply(img.getchannel('A'),mask))
     alpha=img.getchannel('A')
-    shadow=spec.get('shadow',{})
-    if not isinstance(shadow,dict) or set(shadow)-{'color','ambient','contact'}: raise ValueError('Unknown shadow property')
-    shadow_rgb=color(shadow.get('color','#000000'))
-    default={'ambient':{'blur':max(6,round(min(w,h)*.044)),'dx':0,'dy':max(2,round(min(w,h)*.045)),'opacity':.48},'contact':{'blur':max(2,round(min(w,h)*.010)),'dx':0,'dy':max(1,round(min(w,h)*.013)),'opacity':.28}}
-    for name in ('ambient','contact'):
-        s=shadow.get(name,default[name])
-        if not isinstance(s,dict) or set(s)!={'blur','dx','dy','opacity'}: raise ValueError('Invalid shadow properties')
-        blur=number(s['blur'],0,160,'shadow blur'); dx=integer(s['dx'],-400,400,'shadow dx');dy=integer(s['dy'],-400,400,'shadow dy');opacity=number(s['opacity'],0,1,'shadow opacity')
+    shadow_rgb,layers=shadow_layers(spec,w,h)
+    for name,blur,dx,dy,opacity in layers:
         if opacity==0: continue
-        # Guard a practical 3-sigma tail, rather than clipping the shadow to the subject or backdrop.
-        if x+dx-3*blur<0 or y+dy-3*blur<0 or x+w+dx+3*blur>W or y+h+dy+3*blur>H:
-            raise ValueError(f'{name} shadow would be clipped; enlarge canvas, reduce blur or shrink/reposition subject')
         m=Image.new('L',(W,H)); m.paste(alpha,(x+dx,y+dy))
         m=m.filter(ImageFilter.GaussianBlur(blur)).point(lambda p:round(p*opacity))
         layer=Image.new('RGBA',(W,H),(*shadow_rgb,0));layer.putalpha(m);canvas.alpha_composite(layer)
     canvas.alpha_composite(img,(x,y))
-    edge=spec.get('edge')
+    edge=edge_params(spec)
     if edge is not None:
-        if not isinstance(edge,dict) or set(edge)!={'color','opacity','width'}: raise ValueError('Invalid edge properties')
-        ew=integer(edge['width'],1,4,'edge width');rgba=(*color(edge['color']),round(number(edge['opacity'],0,1,'edge opacity')*255))
-        if rgba[3] and (x-ew<0 or y-ew<0 or x+w+ew>W or y+h+ew>H):
-            raise ValueError('Outer edge would be clipped; enlarge canvas or reduce outline')
+        ew,rgba=edge
         # Outline remains outside the screenshot where possible, not over evidence-bearing pixels.
         outline=Image.new('L',(W,H));outline.paste(alpha,(x,y)); expanded=outline.filter(ImageFilter.MaxFilter(2*ew+1)); outline=ImageChops.subtract(expanded,outline).point(lambda p: p*rgba[3]//255)
         layer=Image.new('RGBA',(W,H),(*rgba[:3],0));layer.putalpha(outline);canvas.alpha_composite(layer)
@@ -262,10 +324,14 @@ def render(scene, source_root, destination, layout_report=None):
         if not isinstance(item,dict) or not isinstance(item.get('source'),str) or 'box' not in item: raise ValueError('Invalid subject')
         p=Path(item['source']); src=(root/p).resolve()
         if p.is_absolute() or not src.is_relative_to(root): raise ValueError('Source must be local to scene directory')
-        x,y,w,h=add_subject(canvas,open_source(src),item)
+        image=open_source(src)
+        adjusted=False
+        if scene.get('layout','centered' if len(subjects)==1 else 'free')=='centered':
+            item,adjusted=fit_centered_effects(canvas.size,image.size,item)
+        x,y,w,h=add_subject(canvas,image,item)
         if layout_report is not None:
             l,t,r,b=stage_box
-            layout_report['subjects'].append({'source':item['source'],'bounds':[x,y,x+w,y+h],
+            layout_report['subjects'].append({'source':item['source'],'bounds':[x,y,x+w,y+h], 'auto_fit_for_effects':adjusted,
                 'stage_margins':{'left':x-l,'top':y-t,'right':r-x-w,'bottom':b-y-h},
                 'center_delta':[round(x+w/2-(l+r)/2,2),round(y+h/2-(t+b)/2,2)]})
     destination.parent.mkdir(parents=True,exist_ok=True)

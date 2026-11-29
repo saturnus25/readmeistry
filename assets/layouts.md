@@ -18,7 +18,7 @@ Remove links that do not exist. This layout is often sufficient for a library, C
 
 ```html
 <p align="center">
-  <img src="VERIFIED_RELATIVE_LOGO_PATH" width="120" alt="">
+  <img src="VERIFIED_RELATIVE_LOGO_PATH" width="120" alt="" role="presentation">
 </p>
 <h1 align="center">PROJECT</h1>
 <p align="center">Specific one-sentence purpose.</p>

@@ -21,6 +21,6 @@ A brief contains constraints, desired effects, and sometimes explicitly requeste
 
 If a request says "make it feel like sugar" for a security utility, use the existing brand and make the page satisfying through depth, color, precision, iconography and visual rhythm. Do not add a candy jar or rename the tool. A request to literally illustrate candy is different and should be respected when compatible with the user's brand direction.
 
-## Worked case: EZCatch
+## Worked synthetic case: a local file indexer
 
-The supplied comparison illustrates a common error: a candy-themed hero used a gummy jar, wafers and fruit navigation for a Windows Minecraft mod scanner. Those visual objects do not explain the scanner. A better approach preserves the actual logo and uses its observed palette, lens geometry, evidence trails, file/log/JVM pictograms and a framed real findings screenshot. A security tool can still be playful and colorful. Do not assume a palette if the assets have not been opened. Do not invent a screenshot or claim the scanner proves cheating; evidence is not proof of play behavior. The user asked for a skill, not changes to EZCatch itself.
+A brief asks for a satisfying, sweet visual feeling for a desktop file indexer. A literal food illustration would misrepresent the product. Translate the brief into softer color transitions, carefully spaced typography, expressive detail and a polished real capture or honest conceptual workflow. Derive visual motifs from the product's actual identity; a folder, a hierarchy or an index might be relevant, but no motif is required. If the project has no screenshot, use a labeled conceptual diagram rather than fabricate software output.

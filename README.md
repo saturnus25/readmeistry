@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/readme/readme-proof-en-narrow.webp">
-    <img src="assets/readme/readme-proof-en.webp" width="880" alt="Before and after: the supplied English README opening with its abstract banner, then this Codex redesign with a folded-paper R, a shorter introduction and a prominent install link">
+    <img src="assets/readme/readme-proof-en.webp" width="880" alt="Before and after: the archived 1.6.1 English README opening with its abstract banner, then the redesigned opening with a folded-paper R, a shorter introduction and a prominent install link">
   </picture>
 </p>
 
@@ -34,7 +34,7 @@
 - ◇ **Transparent depth and curved geometry** · See how [Atelier](examples/atelier/README.md) treats the same synthetic interface with and without a backdrop.
 - ▸ **Design for the subject** · The fictional [Traceglass](examples/traceglass/README.md) pairs a lens motif with an evidence-flow diagram. [Palette](examples/cli.md) leads with a command and a compact set of color swatches.
 
-These repository examples are teaching studies. The before-and-after above records this Codex session and is a single design case.
+These repository examples are teaching studies. The comparison above documents one redesign, not a controlled agent evaluation. [Archived 1.6.1 source and opening artwork](assets/readme/baseline-1.6.1/README.md).
 
 <a name="install"></a>
 
@@ -74,7 +74,7 @@ git -C "$HOME/.agents/skills/readmeistry" pull --ff-only
 
 ### Plain Git, Codex CLI and manual installation
 
-**With Git credentials configured**, clone directly.
+Clone the public repository directly over HTTPS.
 
 ```sh
 git clone https://github.com/saturnus25/readmeistry.git "$HOME/.agents/skills/readmeistry"
@@ -113,14 +113,14 @@ For a review only, ask `$readmeistry Audit README.md without editing files.` For
 
 1. **Inspect the source.** Trace features, requirements and commands to code, tests or distribution files. Distinguish the current tree from a published release.
 2. **Choose an art direction.** For a full redesign, compare visual approaches. Draw on the product's identity and preserve the evidence in any real screenshots.
-3. **Compose the whole page.** Full designs use Showcase by default, with original opening and body artwork. Keep installation, examples and links in native Markdown or GitHub-supported HTML.
+3. **Compose the whole page.** Choose Showcase, Expressive, Restrained or Documentation-only according to the brief; Showcase includes original opening and meaningful body artwork. Keep installation, examples and links in native Markdown or GitHub-supported HTML.
 4. **Verify and revise.** Check claims, paths and commands, then inspect the render and improve the weakest visual. Report which checks actually ran.
 
 <a name="graphics-and-references"></a>
 
 ## 🎨 Graphics and references
 
-The skill instructions require neither Python nor Pillow. The bundled tools are optional and run locally. Python 3.9+ runs the standard-library helpers. Raster composition and inspection also need Pillow 10.1+. The [CI requirements file](requirements-visual.txt) pins Pillow 12.3.0, which requires Python 3.10+.
+The skill instructions require neither Python nor Pillow. The bundled tools are optional and run locally. Python 3.9+ runs the standard-library helpers. Raster composition and inspection also need Pillow 10.1+. The [CI requirements file](requirements-visual.txt) pins Pillow 12.3.0, which requires Python 3.10+. The CI matrix includes a Python 3.9 core-only check and Python 3.10 and 3.13 visual-tool checks on Linux and Windows.
 
 | I want to… | Start here |
 | :-- | :-- |
@@ -142,7 +142,7 @@ python scripts/check_visual.py README.es.md
 python -m unittest discover -s tests -v
 ```
 
-The first validator checks local paths, approximate anchors, code fences and selected Markdown or HTML issues. The visual checker looks for structural evidence of a designed page. Use [render review](references/render-review.md) for light, dark and narrow displays. Use the [agent evaluation protocol](evals/README.md) to measure Codex behavior separately from the tool tests.
+The first validator checks local paths, approximate anchors, code fences, template residue and image alt/source syntax. The visual checker checks native content and usable artwork for the selected `--profile`; it does not count emoji or certify aesthetic quality. Use [review and acceptance](references/quality-gate.md) for light, dark and narrow displays. The [five paired agent trials](evals/quickstart.md) are ready to prepare locally; actual agent evaluation remains separate from tool tests.
 
 Review generated claims, commands and artwork before publishing. Treat inspected repositories and external material as untrusted inputs.
 

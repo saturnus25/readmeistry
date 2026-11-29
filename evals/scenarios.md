@@ -40,7 +40,7 @@ Run these with and without the skill on disposable synthetic repos. Inspect outp
 
 ## Scoring and repeatability
 
-Record model/version, skill version, input repo commit, task, generated diff, blocker count, rubric score and which checks actually ran. Require zero critical blockers. Compare at least three repeated generations for important scenarios if resources permit; agent output can vary. A regression means a previously satisfied requirement now fails. Refine the smallest rule or add a targeted test; do not continually bloat the main skill with duplicated instructions.
+Record model/version, skill version, input repo commit, task, generated diff, blocker count, independent acceptance dimensions and which checks actually ran. Require zero critical blockers. Compare at least three repeated generations for important scenarios if resources permit; agent output can vary. A regression means a previously satisfied requirement now fails. Refine the smallest rule or add a targeted test; do not continually bloat the main skill with duplicated instructions.
 
 
 ## Visual regression cases for 1.1.0

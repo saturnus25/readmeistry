@@ -15,7 +15,7 @@ Better: "The Windows build runs on the supported x64 target. The scanner reports
 Bad: "Features" followed by five sentences beginning with bold marketing labels and a colon.
 Better: group related real capabilities into short bullets or task-oriented subsections. No need to list generic features such as a modern UI, ease of use or high quality.
 
-Do not rewrite coherent human prose solely to change its style. Keep author personality where compatible with clarity. Keep normal hyphens in prose, use carefully chosen emoji and symbols as a default visual vocabulary, no exaggerated claims, no generic closing pitch, no unnecessary horizontal rules.
+Do not rewrite coherent human prose solely to change its style. Keep author personality where compatible with clarity. Keep normal hyphens in prose, use carefully chosen emoji and symbols when they support the chosen design profile, no exaggerated claims, no generic closing pitch, no unnecessary horizontal rules.
 
 ## Visual hierarchy
 
@@ -25,7 +25,7 @@ Do not rewrite coherent human prose solely to change its style. Keep author pers
 - Center only a compact hero when needed. Avoid centering body text or wide tables; keep a consistent left edge.
 - Prefer a logo with clear padding and readable contrast in both themes. Use existing assets; if none exists, design an original compact visual motif or decorative SVG where supporting assets are in scope. Never invent product UI or claim the graphic is an official logo. A logo width around 96-160 px is a discretionary starting point, not a requirement. Large screenshots can use natural responsive width, avoid forcing a huge fixed height.
 - A single real screenshot or compact terminal recording should demonstrate a capability. Avoid multiple near-identical images, huge animations, unverified mockups, generic SVG waves, visitor counters, random typing effects and excessive hero graphics. A purposeful custom banner or diagram is welcome.
-- Add alt text that explains what an informative image depicts. For a purely decorative image with adjacent title, empty alt text may be appropriate. Don't hide important instructions in an image. Use local repository assets with verified case-sensitive paths. For theme-specific artwork, use GitHub-supported picture markup only with both verified variants.
+- Add alt text that explains what an informative image depicts. For purely decorative HTML images, follow the [accessibility guidance](art-direction-system.md#accessibility-and-visual-acceptance). Don't hide important instructions in an image. Use local repository assets with verified case-sensitive paths. For theme-specific artwork, use GitHub-supported picture markup only with both verified variants.
 - Avoid overly wide tables, nested tables and layout tables for long prose. Check reading order on a narrow screen. Tables work for comparable requirements, commands and options; bullets work better for independent points.
 - Use bold for emphasis, not entire paragraphs. Use inline code for literal identifiers, paths and flags. Use separators sparingly for visual rhythm and avoid headings that merely restate the preceding paragraph.
 

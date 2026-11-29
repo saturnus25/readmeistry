@@ -146,6 +146,34 @@ class SceneTests(unittest.TestCase):
         self.scene['layout']='free'
         self.scene['subjects'][0].update(box=[0,.3,.6,.4],edge={'color':'#ffffff','opacity':1,'width':2},shadow={k:{'blur':0,'dx':0,'dy':0,'opacity':0} for k in ('ambient','contact')})
         with self.assertRaisesRegex(ValueError,'Outer edge would be clipped'): self.result()
+    def test_large_capture_autofits_effects_without_offset(self):
+        self.src.unlink()
+        Image.new('RGB',(2400,1400),'#CB2714').save(self.src)
+        scene={'version':1,'canvas':[1600,900],'backdrop':{'style':'studio'},'subjects':[{'source':'ui.png','box':[0,0,1,1],'radius':0}]}
+        before=copy.deepcopy(scene); report={}
+        render(scene,self.root,self.root/'large.png',report)
+        self.assertEqual(scene,before)
+        info=report['subjects'][0]
+        self.assertTrue(info['auto_fit_for_effects'])
+        self.assertTrue(all(abs(v)<=1 for v in info['center_delta']))
+        self.assertGreaterEqual(min(info['stage_margins'].values()),0)
+        l,t,r,b=info['bounds']
+        self.assertAlmostEqual((r-l)/(b-t),2400/1400,places=2)
+        with Image.open(self.root/'large.png') as im:
+            self.assertEqual(im.size,(1600,900))
+            self.assertEqual(im.getchannel('A').getbbox()[0],40)
+
+    def test_explicit_effects_impossible_still_fail(self):
+        self.scene['subjects'][0]['shadow']={'ambient':{'blur':160,'dx':400,'dy':400,'opacity':1}}
+        with self.assertRaisesRegex(ValueError,'cannot fit'):
+            self.result()
+
+    def test_small_capture_not_unnecessarily_resized(self):
+        report={}
+        render(self.scene,self.root,self.root/'small.png',report)
+        self.assertFalse(report['subjects'][0]['auto_fit_for_effects'])
+        self.assertEqual(report['subjects'][0]['bounds'],[80,90,320,210])
+
     def test_quick_frame_ribbons(self):
         with Image.open(frame(self.src,self.root/'quick.png',background='ribbons',radius=0)) as im:
             self.assertEqual(im.getpixel((im.width//2,im.height//2)),(203,39,20,255))

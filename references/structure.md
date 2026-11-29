@@ -26,7 +26,7 @@ The first screen should provide identity, function and next action. For a graphi
 ## Sections and their job
 
 - **Overview:** one specific sentence and, if needed, a short clarifying paragraph. Describe problem and outcome, not vague ambition.
-- **Download / Installation:** recommend one verified path per relevant platform; group alternatives. Clarify what is optional and what requires elevation, network or special hardware.
+- **Download / Installation:** as a default, recommend one verified path per relevant platform; group alternatives when helpful. Multiple equally useful verified options can remain visible if the audience needs them. Clarify what is optional and what requires elevation, network or special hardware.
 - **Quickstart:** shortest complete path to a meaningful result. Include the starting state, command/action, and expected outcome. Do not confuse build and use.
 - **Usage:** task-based examples in increasing complexity; select actual common cases. Link exhaustive parameter lists rather than manually duplicating `--help` unless it improves usability.
 - **Configuration:** a minimal valid example or table only when useful. Give default, location, purpose, required status and secret handling where applicable.

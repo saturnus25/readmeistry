@@ -1,6 +1,6 @@
 # Iconography and visual rhythm
 
-For full README generation, this is a production requirement, not a suggestion. The mandatory contract in [SKILL.md](../SKILL.md) takes precedence.
+Iconography is an optional expressive technique. Choose it according to the profile in [SKILL.md](../SKILL.md) and the project identity; a good page may have no emoji.
 
 ## Before and after
 
@@ -14,7 +14,7 @@ A plain technical outline:
 ## License
 ```
 
-A more inviting outline with the same information:
+One possible expressive outline (not a default or a template):
 
 ```markdown
 ## ✨ Features
@@ -63,8 +63,8 @@ Use a different relevant marker for different concepts. Choose a consistent tone
 - Middle: real commands, short text, purposeful alerts, meaningful visual breaks.
 - Ending: icon-led links to relevant documentation, contributing or license if applicable. Do not manufacture sections.
 
-Use one icon per heading, table row or compact list item, not emoji after every sentence. Avoid repeating a single sparkle icon across the page or treating emoji density as the only aesthetic goal. Where the user asks for a very expressive style, do not retreat to minimalism just because the project is technical.
+If icons are useful, prefer at most one per heading, table row or compact list item, not emoji after every sentence. Avoid repeating a single sparkle icon across the page or treating emoji density as the only aesthetic goal. Where the user asks for a very expressive style, do not retreat to minimalism just because the project is technical.
 
 ## Acceptance
 
-Check that the README remains inviting even if the hero and badges fail to load. Use a varied, meaningful icon vocabulary across headings, navigation and body scan items as appropriate. Actual emoji are encouraged by default; custom pictograms and typographic marks may be better for a particular identity. No fixed count or mandatory prefix. Review relevance, coherence and layout manually. Use the project palette in standalone art. Follow the [visual production workflow](visual-production.md).
+Check that the README remains inviting even if the hero and badges fail to load. Use a varied, meaningful icon vocabulary across headings, navigation and body scan items as appropriate. Emoji, custom pictograms, typography and native layout are equally legitimate choices; an intentionally icon-free page can be beautiful. No fixed count or mandatory prefix. Review relevance, coherence and layout manually. Use the project palette in standalone art. Follow the [visual production workflow](visual-production.md).

@@ -88,7 +88,7 @@ Illustrative scene structure (the source is a local placeholder to replace with 
 | `shadow.color` | Default black; shadow color, not a glow by default |
 | `ambient`, `contact` | Optional independent layers: blur (0-160 px), dx/dy (-400 to 400 px), opacity (0-1). A zero opacity disables that layer. Unspecified layers use size-relative defaults. |
 
-A transparent backdrop accepts only `style: transparent`; the whole outer canvas remains transparent except shadows and subjects. Other backdrops occupy their own rectangle. Shadow margins are checked using a conservative three-blur-radius rule, so overly tight scenes fail rather than cutting shadows off. Make the canvas or margins larger, not the shadow arbitrarily smaller.
+A transparent backdrop accepts only `style: transparent`; the whole outer canvas remains transparent except shadows and subjects. Other backdrops occupy their own rectangle. Shadow margins use a conservative three-blur-radius rule. Centered scenes automatically reduce the fitted subject size if necessary to reserve space for shadows and the outline; the report records `auto_fit_for_effects`. Aspect ratio and center stay intact. Free layouts keep exact placement and reject clipping. If explicit effects cannot fit even after adjustment, the tool errors; enlarge the canvas or change the effects intentionally.
 
 ### Geometry
 
@@ -106,7 +106,7 @@ Single-subject JSON scenes without `layout` now center automatically. The backdr
 
 ## Inspect actual geometry
 
-Add `--report` to the render command to emit JSON with the resolved layout, stage bounds, actual fitted foreground bounds, each stage margin and the signed center delta in pixels. Negative margins indicate an overhang. The numbers exclude shadows. For a centered rectangular stage the center delta should be zero apart from raster rounding. In free mode the report documents the offset rather than enforcing symmetry. This is a geometry report, not a measure of aesthetics or a detector for pre-existing source padding. Inspect the rendered PNG as well.
+Add `--report` to the render command to emit JSON with the resolved layout, stage bounds, actual fitted foreground bounds, each stage margin and the signed center delta in pixels, and whether the subject was auto-fitted for its effects. Negative margins indicate an overhang. The numbers exclude shadows. For a centered rectangular stage the center delta should be zero apart from raster rounding. In free mode the report documents the offset rather than enforcing symmetry. This is a geometry report, not a measure of aesthetics or a detector for pre-existing source padding. Inspect the rendered PNG as well.
 
 ```shell
 python scripts/compose_scene.py examples/studio/assets/scene-ribbons.json new-presentation.png --report

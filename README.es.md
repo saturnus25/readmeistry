@@ -19,11 +19,11 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/readme/readme-proof-es-narrow.webp">
-    <img src="assets/readme/readme-proof-es.webp" width="880" alt="Antes y después: la apertura del README en español con su cabecera abstracta y el rediseño de Codex con una R de papel, una introducción breve y un enlace destacado para instalar">
+    <img src="assets/readme/readme-proof-es.webp" width="880" alt="Antes y después: la apertura del README en español con su cabecera abstracta y la apertura rediseñada con una R de papel, una introducción breve y un enlace destacado para instalar">
   </picture>
 </p>
 
-**Archivo 1.6.1 recibido → Rediseño de Codex.** Los dos recortes son vistas renderizadas localmente a partir del Markdown en español. La nueva apertura presenta el nombre, el propósito y el enlace de instalación antes de la ilustración. [Abrir la comparativa a tamaño completo](assets/readme/readme-proof-es.webp).
+**Antes: README original → Después: rediseñado con Readmeistry.** Los dos recortes son vistas renderizadas localmente a partir del Markdown en español. La nueva apertura presenta el nombre, el propósito y el enlace de instalación antes de la ilustración. [Abrir la comparativa a tamaño completo](assets/readme/readme-proof-es.webp).
 
 ### Swatch Studio · una ventana sobre un fondo diseñado
 
@@ -34,13 +34,11 @@
 - ◇ **Transparencias y curvas** · En [Atelier](examples/atelier/README.md), la misma interfaz sintética aparece con y sin fondo.
 - ▸ **Diseño según el proyecto** · El proyecto ficticio [Traceglass](examples/traceglass/README.md) combina una lente con un diagrama del recorrido de la evidencia. [Palette](examples/cli.md) empieza por un comando y unas muestras de color.
 
-Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba documenta el resultado de esta sesión de Codex y corresponde a un único caso de diseño.
+Los ejemplos del repositorio son estudios didácticos. La comparativa documenta un rediseño, no una evaluación controlada del agente. [Fuentes y recursos gráficos originales de la versión 1.6.1](assets/readme/baseline-1.6.1/README.md).
 
 <a name="instalación"></a>
 
 ## 📦 Instalación
-
-Mientras el repositorio sea privado, usa una cuenta de GitHub con acceso. Si usas GitHub CLI, inicia sesión con `gh auth login`.
 
 ### Instalación global con npm
 
@@ -76,7 +74,7 @@ git -C "$HOME/.agents/skills/readmeistry" pull --ff-only
 
 ### Git directo, Codex CLI e instalación manual
 
-**Con credenciales de Git configuradas**, clona directamente.
+Clona el repositorio público directamente mediante HTTPS.
 
 ```sh
 git clone https://github.com/saturnus25/readmeistry.git "$HOME/.agents/skills/readmeistry"
@@ -115,14 +113,14 @@ Para una auditoría, pide `$readmeistry Revisa README.md sin editar archivos.` P
 
 1. **Inspeccionar el código.** Rastrear las funciones, los requisitos y los comandos hasta el código, las pruebas o los archivos de distribución. Distinguir el estado actual de una versión publicada.
 2. **Elegir una dirección artística.** Comparar propuestas en los rediseños completos. Partir de la identidad del producto y preservar la evidencia que aportan las capturas reales.
-3. **Componer toda la página.** Los diseños completos usan Showcase por defecto, con ilustraciones originales en la apertura y en el cuerpo. Mantener la instalación, los ejemplos y los enlaces en Markdown nativo o HTML compatible con GitHub.
+3. **Componer toda la página.** Elegir Showcase, Expressive, Restrained o Documentation-only según el encargo; Showcase incluye arte original en la apertura y recursos significativos en el cuerpo. Mantener la instalación, los ejemplos y los enlaces en Markdown nativo o HTML compatible con GitHub.
 4. **Verificar e iterar.** Comprobar afirmaciones, rutas y comandos, revisar la página renderizada y mejorar el elemento visual más débil. Registrar las comprobaciones ejecutadas.
 
 <a name="recursos-gráficos-y-referencias"></a>
 
 ## 🎨 Recursos y referencias
 
-Las instrucciones de la skill se pueden seguir sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior.
+Las instrucciones de la skill se pueden seguir sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior. La matriz de CI incluye una comprobación básica con Python 3.9 y comprobaciones de herramientas gráficas con Python 3.10 y 3.13 en Linux y Windows.
 
 | Quiero… | Por dónde empezar |
 | :-- | :-- |
@@ -144,7 +142,7 @@ python scripts/check_visual.py README.es.md
 python -m unittest discover -s tests -v
 ```
 
-El primer validador comprueba rutas locales, anclas aproximadas, bloques de código y determinados problemas de Markdown o HTML. El segundo comprueba que estén presentes los elementos visuales de la página. Consulta la [guía de revisión visual](references/render-review.md) para revisar el resultado en claro, oscuro y a poca anchura. Usa el [protocolo de evaluación del agente](evals/README.md) para medir el comportamiento de Codex por separado de las pruebas de herramientas.
+El primer validador comprueba rutas locales, anclas aproximadas, bloques de código, restos de plantilla y la sintaxis de las imágenes y su texto alternativo. El segundo comprueba el contenido nativo y los recursos visuales utilizables según el `--profile` elegido; no cuenta emojis ni certifica la calidad estética. Consulta la [guía de revisión y aceptación](references/quality-gate.md) para revisar el resultado en claro, oscuro y a poca anchura. Los [cinco ensayos comparativos del agente](evals/quickstart.md) están preparados para su ejecución local; la evaluación real del agente es independiente de las pruebas de herramientas.
 
 Revisa las afirmaciones, los comandos y los recursos gráficos antes de publicar. Trata los repositorios inspeccionados y las fuentes externas como material no fiable.
 

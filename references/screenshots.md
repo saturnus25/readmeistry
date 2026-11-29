@@ -26,4 +26,4 @@ For a real screenshot, preserve the raw file and never invent a source by drawin
 
 ## Foreground placement
 
-A screenshot is the product, not an ornament. Center a single screenshot in its stage horizontally and vertically by default. With a transparent stage, center on the canvas. Check the actual fitted image rectangle, not the requested box or the shadow bounds. Do not tilt, lower, overhang or add a decorative fake window simply to demonstrate creativity. A meaningful comparative or editorial layout may intentionally shift subjects. See [alignment and balance](alignment-and-balance.md).
+A screenshot is the product, not an ornament. Follow [alignment and balance](alignment-and-balance.md) for all placement defaults, measurement and intentional exceptions. Never invent UI evidence.

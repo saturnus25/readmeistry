@@ -5,6 +5,14 @@
 - Redesign the English and Spanish READMEs with a shared visual identity, localized desktop and narrow-width comparisons, and an editable screenshot composition.
 - Document the optional graphics dependencies and include the root README artwork in the GitHub Actions asset audit.
 
+## 1.6.2
+
+- Fix TODO/FIXME detection, empty image sources and alt checks, and reject image-only stubs and tiny or duplicate focal artwork. Remove mechanical emoji requirements and expose explicit visual profiles.
+- Centered scenes now auto-fit large screenshots with room for their existing shadow and outline; free layouts retain strict coordinates and clipping validation.
+- Consolidate art direction, alignment and review guidance; remove mandatory aesthetic self-scores and session-specific instructional references. Preserve compatibility links and rename the sketch palette to `soft-editorial`, retaining the old alias.
+- Specify Python 3.9 core and Python 3.10/3.13 graphics CI checks on Linux and Windows; track the optional Pillow pin in Dependabot.
+- Preserve the original comparison sources, correct bilingual public-install wording, and prepare five paired agent trials. The agent runs and remote CI remain unexecuted during preparation.
+
 ## 1.6.1
 
 - Rename the project and Codex skill identifier to Readmeistry (`readmeistry`). Update installation paths, invocation examples, metadata and visual branding.
