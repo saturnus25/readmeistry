@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md" lang="en">English</a> · Español</p>
 <h1 align="center">Readmeistry</h1>
 <p align="center"><strong>El arte y la ciencia de crear README que da gusto leer.</strong></p>
-<p align="center">Una skill de Codex para crear README de GitHub con arte original e instrucciones respaldadas por tu código.</p>
+<p align="center">Una Agent Skill para crear README de GitHub con arte original e instrucciones respaldadas por tu código.</p>
 <p align="center"><a href="#instalación"><strong>Instalar →</strong></a> · <a href="#galería">Galería</a> · <a href="#primer-readme">Primer README</a></p>
 <p align="center"><img src="assets/readme/proof-sheet.svg" width="880" alt="Una R de papel plegado con un trazo diagonal coral sobre una prueba de imprenta lavanda"></p>
 
@@ -31,7 +31,9 @@ Los ejemplos del repositorio son estudios didácticos. La comparativa de arriba 
 
 ## Instalación
 
-Necesitas **Codex con soporte para skills**. Descarga o clona el código fuente y copia la carpeta del proyecto con el nombre `readmeistry` en una de estas ubicaciones.
+Descarga o clona el código fuente. Readmeistry usa el [formato Agent Skills](https://agentskills.io/specification). Sigue las instrucciones de instalación de tu agente y coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`.
+
+**En Codex**, copia la carpeta `readmeistry` a una de estas ubicaciones.
 
 **Windows · usuario**<br>
 `%USERPROFILE%\.agents\skills\readmeistry\`
@@ -42,13 +44,13 @@ Necesitas **Codex con soporte para skills**. Descarga o clona el código fuente 
 **Un repositorio**<br>
 `.agents/skills/readmeistry/` en la raíz del repositorio de destino
 
-Coloca `SKILL.md` directamente dentro de `readmeistry`, junto a `references/`, `assets/` y `scripts/`. Sustituye una copia anterior para evitar entradas duplicadas. Abre el repositorio en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+Sustituye una copia anterior para evitar entradas duplicadas. Abre el repositorio en Codex y busca `$readmeistry` en el selector de skills. Si no aparece, reinicia Codex. [Guía oficial de skills de Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
 ## Tu primer README
 
 <a name="primer-readme"></a>
 
-En el repositorio de destino, indica a quién va dirigido el README, qué debería poder hacer esa persona al empezar y qué alcance tiene la edición.
+En el repositorio de destino, indica a quién va dirigido el README, qué debería poder hacer esa persona al empezar y qué alcance tiene la edición. En Codex, invoca la skill así.
 
 ```text
 $readmeistry Rediseña este README.
@@ -71,7 +73,7 @@ Para una auditoría, pide `$readmeistry Revisa README.md sin editar archivos.` P
 
 ## Recursos gráficos y referencias
 
-Codex puede seguir la skill sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior.
+Las instrucciones de la skill se pueden seguir sin Python ni Pillow. Las herramientas incluidas son opcionales y se ejecutan localmente. Las que solo usan la biblioteca estándar funcionan con Python 3.9 o posterior. La composición e inspección de imágenes ráster requieren además Pillow 10.1 o posterior. El [archivo de requisitos de CI](requirements-visual.txt) fija Pillow 12.3.0, que requiere Python 3.10 o posterior.
 
 | Quiero… | Por dónde empezar |
 | :-- | :-- |
