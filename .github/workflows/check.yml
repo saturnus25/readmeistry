@@ -22,6 +22,7 @@ jobs:
       - run: >-
           python scripts/asset_lab.py audit
           assets/readme/proof-sheet.svg assets/readme/proof-flow.svg
+          assets/readme/badge-agent-skills.svg assets/readme/badge-mit.svg assets/readme/badge-ci.svg
           assets/readme/readme-proof-en.webp assets/readme/readme-proof-en-narrow.webp
           assets/readme/readme-proof-es.webp assets/readme/readme-proof-es-narrow.webp
           assets/readme/swatch-stage.webp assets/readme/swatch-fixture.svg assets/readme/swatch-fixture.png
