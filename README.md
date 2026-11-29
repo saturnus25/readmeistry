@@ -154,5 +154,3 @@ Review generated claims, commands and artwork before publishing. Treat inspected
 - [Artwork and gallery provenance](assets/readme/README.md) · [GitHub Actions workflow](.github/workflows/check.yml)
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
-
-**Contributors** · [saturnus25](https://github.com/saturnus25) · [Codex](https://github.com/apps/chatgpt-codex-connector)
